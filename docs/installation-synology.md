@@ -103,37 +103,52 @@ Fertig! Mehr zur Bedienung im [Handbuch](handbuch.md).
 
 Im alten Docker-Paket gibt es keinen Menüpunkt „Projekt“. Deshalb wird SolarChronicle hier aus einer Datei geladen und von Hand eingerichtet – ebenfalls ganz ohne Terminal.
 
+> **„Von URL hinzufügen“ funktioniert hier nicht.** Das alte Docker-Paket lädt Programme nur von Docker Hub und meldet bei unserer Adresse „Registrierung hat schlechtes Ergebnis zurückgegeben“. Deshalb der Weg über die Datei.
+
 **1. Ordner anlegen und Schreibrechte geben**
 
 1. **File Station** → Ordner **docker** → Ordner `solarchronicle` und darin `data` anlegen (wie in [Schritt 2](#2-ordner-für-solarchronicle-anlegen)).
 2. Rechtsklick auf `data` → **Eigenschaften → Berechtigung → Erstellen**.
-3. Benutzer oder Gruppe: **Everyone** (bzw. „Jeder“) → Haken bei **Lesen** und **Schreiben** → **OK** → **OK**.
+3. Benutzer oder Gruppe: **Everyone** (bzw. „Jeder“) → Haken bei **Lesen** und **Schreiben** → **OK**.
+4. Unten **„Auf diesen Ordner, Unterordner und Dateien anwenden“** anhaken → **OK**.
 
-> Das ist nötig, weil SolarChronicle sonst nicht in den Ordner schreiben darf. Die Freigabe gilt nur für diesen einen Ordner.
+> Das ist nötig, weil SolarChronicle sonst nicht in den Ordner schreiben darf. Die Freigabe gilt nur für diesen einen Ordner. Fehlt sie, steht im Protokoll „SQLite Error 14: unable to open database file“ und der Container startet immer wieder neu.
 
-**2. Programm-Datei herunterladen**
+**2. Programm-Datei herunterladen und auf die Synology kopieren**
 
-Auf der [Download-Seite](https://github.com/BenefitsForThePeople/SolarChronicle/releases/latest) die Datei `solarchronicle-<Version>-amd64.tar` auf deinen PC laden (gut 70 MB).
+1. Am PC auf der [Download-Seite](https://github.com/BenefitsForThePeople/SolarChronicle/releases/latest) die Datei `solarchronicle-<Version>-amd64.tar` herunterladen (gut 70 MB). Sie landet im Download-Ordner deines PCs.
+2. Die Synology kann nicht auf deinen PC zugreifen – die Datei muss also erst auf die NAS: In DSM die **File Station** öffnen → Ordner `docker/solarchronicle` öffnen → **Hochladen – Überspringen** → die heruntergeladene Datei auswählen. Warten, bis das Hochladen fertig ist.
 
 **3. In Docker laden**
 
-**Docker** öffnen → links **Image** → **Hinzufügen → Aus Datei hinzufügen** → die heruntergeladene `.tar`-Datei auswählen. Das Hochladen dauert einen Moment.
+**Docker** öffnen → links **Image** → **Hinzufügen → Aus Datei hinzufügen** → im Ordner `docker/solarchronicle` die `.tar`-Datei auswählen. Das Einlesen dauert einen Moment.
+
+Danach kannst du die `.tar`-Datei in der File Station wieder löschen – Docker hat sich das Programm gemerkt.
 
 **4. Container einrichten und starten**
 
-1. Das Image `solarchronicle` auswählen → **Starten**.
+1. Das Image `solarchronicle` mit dem Tag **`latest`** auswählen → **Starten**. (Wichtig für spätere Updates – siehe unten.)
 2. Containername: `solarchronicle` → **Erweiterte Einstellungen**:
    - Reiter **Erweiterte Einstellungen**: **Automatischen Neustart aktivieren** anhaken.
    - Reiter **Volume**: **Ordner hinzufügen** → `docker/solarchronicle/data` → Mount-Pfad: `/data`
-   - Reiter **Port-Einstellungen**: Lokaler Port `5007`, Container-Port `5007`, Typ TCP
-   - Reiter **Umgebung**: Variable `TZ` mit dem Wert `Europe/Berlin` hinzufügen
+   - Reiter **Port-Einstellungen**: Der Assistent schlägt als lokalen Port „Automatisch“ vor. **Unbedingt auf `5007` ändern** (Container-Port `5007`, Typ TCP). Sonst vergibt Docker eine zufällige Nummer wie 49190, und unter Port 5007 kommt „Verbindung verweigert“.
+   - Reiter **Umgebung**: Dort steht schon `TZ` mit `Europe/Berlin`. Wohnst du in einer anderen Zeitzone, den Wert hier ändern.
 3. **Übernehmen** → **Weiter** → **Fertig**.
 
 Danach im Browser **`http://<IP-der-NAS>:5007`** öffnen und weiter wie unter [5. Einrichten](#5-einrichten).
 
 **Klappt es nicht?** Unter **Docker → Container → solarchronicle → Details → Protokoll** stehen die Meldungen. Schick sie uns gern mit Modell und DSM-Version – entweder als [Meldung bei GitHub](https://github.com/BenefitsForThePeople/SolarChronicle/issues/new/choose) oder per E-Mail an **SolarChronicle@habmalnefrage.de**.
 
-**Aktualisieren** geht bei diesem Weg so: neue `.tar`-Datei herunterladen und wie oben in Docker laden, den alten Container stoppen und löschen, dann einen neuen mit denselben Einstellungen anlegen. Deine Daten im Ordner `data` bleiben dabei erhalten.
+**Aktualisieren** sollte bei diesem Weg so gehen – deine Daten im Ordner `data` bleiben dabei immer erhalten:
+
+1. Neue `.tar`-Datei herunterladen, per File Station nach `docker/solarchronicle` kopieren und wie in Schritt 3 in Docker laden. Sie übernimmt den Namen `solarchronicle:latest`.
+2. **Container** → `solarchronicle` auswählen → **stoppen**.
+3. **Aktion → Zurücksetzen** wählen (nicht „Löschen“). Docker baut den Container dann mit allen bisherigen Einstellungen neu auf – diesmal mit der neuen Version.
+4. Container wieder **starten**.
+
+Klappt das „Zurücksetzen“ bei deinem Gerät nicht, geht es auch von Hand: alten Container stoppen und löschen, dann wie in Schritt 4 einen neuen mit denselben Einstellungen anlegen. Tipp: Unter **Container → Einstellungen → Exportieren** kannst du die Einstellungen vorher sichern und später mit **Importieren** wiederherstellen.
+
+> Container, die mit Version 0.1.0 angelegt wurden, kennen den Namen `latest` noch nicht. Sie müssen beim Umstieg auf 0.1.1 **einmal** von Hand neu angelegt werden. Danach geht es mit „Zurücksetzen“.
 
 ## Bestehende Daten übernehmen (z. B. vom Windows-PC)
 
