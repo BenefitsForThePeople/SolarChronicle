@@ -111,7 +111,7 @@ Im alten Docker-Paket gibt es keinen Menüpunkt „Projekt“. Deshalb wird Sola
 
 1. **File Station** → Ordner **docker** → Ordner `solarchronicle` und darin `data` anlegen (wie in [Schritt 2](#2-ordner-für-solarchronicle-anlegen)).
 2. Rechtsklick auf `data` → **Eigenschaften → Berechtigung → Erstellen**.
-3. Benutzer oder Gruppe: **Everyone** (bzw. „Jeder“) → Haken bei **Lesen** und **Schreiben** → **OK**.
+3. Benutzer oder Gruppe: **Everyone** (bzw. „Jeder“) → Haken bei **Lesen** und **Schreiben**, bei **„Anwenden auf“** die Einstellung **„Diesen Ordner, Unterordner und Dateien“** → **OK**.
 4. Unten **„Auf diesen Ordner, Unterordner und Dateien anwenden“** anhaken → **OK**.
 
 > Das ist nötig, weil SolarChronicle sonst nicht in den Ordner schreiben darf. Die Freigabe gilt nur für diesen einen Ordner. Fehlt sie, steht im Protokoll „SQLite Error 14: unable to open database file“ und der Container startet immer wieder neu.
@@ -162,6 +162,11 @@ Du hast SolarChronicle bisher auf dem PC genutzt? Deine Werte kommen mit:
 4. Container Manager → Projekt → `solarchronicle` → **Aktion → Starten**.
 
 Alle Werte und deine Einstellungen sind jetzt auf der NAS. Lass SolarChronicle auf dem PC danach aus, damit nicht zwei Geräte gleichzeitig den Wechselrichter abfragen.
+
+**Mit dem alten Paket „Docker“** geht es genauso, nur heißen die Schritte anders: statt „Projekt stoppen/starten“ unter **Docker → Container** den Container `solarchronicle` stoppen bzw. starten. Zusätzlich vor dem Start:
+
+- Liegen in `data` noch `solarchronicle.db-wal` und `solarchronicle.db-shm` vom ersten Test, diese **löschen** – sie gehören zur leeren Test-Datenbank.
+- Rechtsklick auf `data` → **Eigenschaften → Berechtigung** → **„Auf diesen Ordner, Unterordner und Dateien anwenden“** anhaken → **OK**. Sonst darf SolarChronicle die hochgeladenen Dateien nicht öffnen („Access to the path is denied“).
 
 ## Aktualisieren
 
