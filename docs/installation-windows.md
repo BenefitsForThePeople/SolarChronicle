@@ -2,6 +2,8 @@
 
 Diese Anleitung führt dich Schritt für Schritt durch die Installation auf einem Windows-PC. Du brauchst etwa 10 Minuten.
 
+> SolarChronicle läuft komplett auf deinem PC. Es schickt nichts ins Internet und braucht kein Konto – nur eine Verbindung zu deinem Wechselrichter im Heimnetz. (Auf Wunsch fragt es einmal am Tag nach der neuesten Versionsnummer, siehe [Handbuch](handbuch.md#version-und-updates).)
+
 ## Was du brauchst
 
 - Windows 10 (ab Version 1809) oder Windows 11, 64 Bit
@@ -55,7 +57,7 @@ Das ist bei privaten Programmen ohne gekauftes Zertifikat normal. So geht es wei
    - **Symbol auf dem Desktop** – nach Wunsch.
 4. **Installieren** → **Fertigstellen**.
 
-Am Ende startet SolarChronicle und dein Browser öffnet sich mit `http://localhost:5007`.
+Am Ende startet SolarChronicle und dein Browser öffnet sich mit `http://localhost:5007`. Beim ersten Öffnen erscheint ein kurzer Hinweis zu den Nutzungsbedingungen mit der Frage, ob SolarChronicle nach neuen Versionen sehen darf – mit **Verstanden** bestätigen.
 
 ## 4. Wechselrichter eintragen
 
@@ -76,14 +78,16 @@ Die IP-Adresse des PCs findest du so: Startmenü → „cmd“ eingeben → Eing
 
 > Lege dir die Seite auf dem Handy als Lesezeichen oder über „Zum Startbildschirm hinzufügen“ ab.
 
-Klappt es nicht? Siehe [Probleme lösen](#probleme-lösen).
+Klappt es nicht? Meist fehlt die Freigabe in der Windows-Firewall. Wie du sie sicher – nur für dein Heimnetz – einrichtest, steht im Handbuch unter [Mit Handy oder Tablet öffnen](handbuch.md#mit-handy-oder-tablet-öffnen).
+
+> **Bitte keine Portfreigabe im Router einrichten.** Für den Zugriff von unterwegs gibt es einen sicheren Weg: [Von unterwegs zugreifen](handbuch.md#von-unterwegs-zugreifen).
 
 ## Wo liegen meine Daten?
 
 Alle Daten – Datenbank und Einstellungen – liegen in **`C:\ProgramData\SolarChronicle`**. Im Startmenü gibt es dafür den Eintrag **SolarChronicle → Datenordner**.
 
 - **Sichern:** SolarChronicle beenden (bzw. Dienst anhalten) und den Ordner kopieren.
-- **Umziehen auf einen neuen PC:** SolarChronicle dort installieren, beenden, den gesicherten Ordner hineinkopieren, wieder starten.
+- **Umziehen** auf einen neuen PC oder eine Synology: siehe [Auf ein anderes Gerät umziehen](handbuch.md#auf-ein-anderes-gerät-umziehen).
 - **Deinstallieren** lässt den Datenordner absichtlich stehen. Wer ihn nicht mehr braucht, löscht ihn von Hand.
 
 ## Aktualisieren
@@ -121,4 +125,4 @@ Eine dieser Möglichkeiten führt meist zum Ziel:
 - Windows-Taste → „Dienste“ → **SolarChronicle**. Dort lässt er sich anhalten, starten und sehen, ob er läuft. Meldungen des Dienstes stehen in der **Ereignisanzeige** unter *Windows-Protokolle → Anwendung*, Quelle „SolarChronicle“.
 
 **Anderen Port verwenden**
-- In `C:\Program Files\SolarChronicle\appsettings.json` die Zeile `"Urls": "http://*:5007"` anpassen, z. B. auf `5080`. Danach SolarChronicle neu starten. Achtung: Die Firewall-Regel des Installers gilt nur für 5007.
+- In SolarChronicle unter **Einstellungen → Erreichbarkeit** den Port eintragen, speichern und auf **Jetzt neu starten** klicken. Achtung: Die Firewall-Regel des Installers gilt nur für 5007 – für den neuen Port die Regel wie im [Handbuch](handbuch.md#mit-handy-oder-tablet-öffnen) beschrieben anlegen.

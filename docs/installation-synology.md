@@ -4,6 +4,8 @@ Diese Anleitung zeigt Schritt für Schritt, wie SolarChronicle auf einer Synolog
 
 Die Bezeichnungen beziehen sich auf **DSM 7.2**. In anderen Versionen können Menüpunkte leicht anders heißen.
 
+> Auch auf der NAS bleibt alles bei dir: Aus dem Internet wird nur einmal das Programm geladen (und später Updates, wenn du sie anstößt). SolarChronicle selbst schickt nichts ins Netz (auf Wunsch fragt es nur einmal am Tag nach der neuesten Versionsnummer), und die Daten liegen in einem Ordner auf deiner NAS.
+
 ## Was du brauchst
 
 - Eine Synology, auf der das Paket **Container Manager** verfügbar ist. Das sind die meisten Plus-Modelle (z. B. DS220+, DS224+, DS923+) und einige andere. Ob dein Modell dabei ist, zeigt das Paket-Zentrum: Findest du dort „Container Manager“, passt es.
@@ -55,6 +57,8 @@ services:
 
 > **Wichtig:** Die Einrückungen (Leerzeichen am Zeilenanfang) gehören dazu. Am besten den Text komplett kopieren und nichts daran ändern.
 
+> **Warum `user: "0:0"`?** Diese Zeile sorgt dafür, dass SolarChronicle in den Ordner `data` schreiben darf. Ohne sie scheitert es auf vielen NAS an fehlenden Schreibrechten – das ist der häufigste Fehler. Du musst dafür an den Ordnerrechten in DSM nichts ändern. SolarChronicle kommt trotzdem nur an diesen einen Ordner heran, nicht an deine anderen Dateien.
+
 5. **Weiter**.
 6. **Webportal-Einstellungen**: nichts ankreuzen → **Weiter**.
 7. Zusammenfassung prüfen, **„Projekt nach der Erstellung starten“** angehakt lassen → **Fertig**.
@@ -86,6 +90,17 @@ In SolarChronicle links auf **Einstellungen**:
 4. **Speichern**.
 
 Fertig! Mehr zur Bedienung im [Handbuch](handbuch.md).
+
+## Bestehende Daten übernehmen (z. B. vom Windows-PC)
+
+Du hast SolarChronicle bisher auf dem PC genutzt? Deine Werte kommen mit:
+
+1. **Am PC:** SolarChronicle beenden (Fenster schließen bzw. Dienst anhalten). Dann den Datenordner öffnen (Startmenü → **SolarChronicle → Datenordner**, das ist `C:\ProgramData\SolarChronicle`) und die Dateien `solarchronicle.db` und `solarchronicle.settings.json` kopieren, z. B. auf den Desktop.
+2. **Auf der NAS:** Container Manager → **Projekt** → `solarchronicle` → **Aktion → Stoppen**.
+3. **File Station** → `docker/solarchronicle/data` öffnen → **Hochladen – Überschreiben** → die beiden Dateien auswählen. Lagen auf dem PC noch Dateien mit `-wal` oder `-shm` am Ende, diese mit hochladen.
+4. Container Manager → Projekt → `solarchronicle` → **Aktion → Starten**.
+
+Alle Werte und deine Einstellungen sind jetzt auf der NAS. Lass SolarChronicle auf dem PC danach aus, damit nicht zwei Geräte gleichzeitig den Wechselrichter abfragen.
 
 ## Aktualisieren
 

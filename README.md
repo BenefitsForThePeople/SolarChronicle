@@ -2,7 +2,22 @@
 
 **Die Chronik deiner Solaranlage** – Live-Werte, Verläufe und Auswertungen für Wechselrichter von **RCT Power**, ganz ohne Cloud. Alles bleibt bei dir im Heimnetz.
 
-> **Von privat für privat.** SolarChronicle ist ein privates Hobbyprojekt, kostenlos und ohne Gewährleistung. Es steht keine Firma dahinter. Die Dateien sind **nicht digital signiert** – Windows warnt deshalb vor einem „unbekannten Herausgeber“. Wie du selbst prüfst, dass eine Datei echt und virenfrei ist, steht unten unter [Ist die Datei sicher?](#ist-die-datei-sicher).
+> **Von privat für privat.** SolarChronicle ist ein privates Hobbyprojekt, kostenlos und ohne Gewährleistung – für jeden, der seine eigene Anlage im Blick behalten will, auch auf dem Betriebsdach. Nicht erlaubt ist, damit Geld zu verdienen (verkaufen, vermieten, für Kunden einsetzen). Es steht keine Firma dahinter. Die Dateien sind **nicht digital signiert** – Windows warnt deshalb vor einem „unbekannten Herausgeber“. Wie du selbst prüfst, dass eine Datei echt und virenfrei ist, steht unten unter [Ist die Datei sicher?](#ist-die-datei-sicher).
+
+## Zuerst: Was SolarChronicle **nicht** macht
+
+- **Nichts ins Internet.** SolarChronicle schickt keine Daten ins Netz – keine Cloud, keine Statistik, kein Tracking, keine Werbung. Die Verbindung, die das Programm aufbaut, ist die zu deinem Wechselrichter im Heimnetz.
+  *Einzige Ausnahme, nur wenn du sie einschaltest:* Einmal am Tag fragt SolarChronicle bei GitHub nach, ob es eine neue Version gibt. Abgefragt wird nur die neueste Versionsnummer – von dir wird nichts übertragen, und installiert wird nichts von selbst. Du bekommst nur einen Hinweis und entscheidest selbst.
+- **Kein Konto, keine Anmeldung** bei irgendeinem Anbieter. Auch nicht bei uns.
+- **Nichts an der Anlage verändern.** SolarChronicle *liest* nur. Befehle, die etwas einstellen oder löschen könnten, sind im Programm gesperrt.
+- **Nichts ohne dein OK abrufen.** Ob und wann die gespeicherten Verläufe aus dem Wechselrichter geholt werden, bestimmst du (Vorgabe: jedes Mal fragen).
+- **Nicht aus dem Internet erreichbar.** Die Seite ist nur in deinem eigenen Heimnetz zu sehen – solange du im Router keine Portfreigabe einrichtest. Bitte tu das nicht (siehe [Von unterwegs zugreifen](docs/handbuch.md#von-unterwegs-zugreifen)).
+
+## Wie es funktioniert
+
+SolarChronicle läuft auf einem Gerät bei dir zu Hause – einem Windows-PC, einem Rechner mit Docker oder einer Synology-NAS. Dort startet es eine kleine Webseite, die nur in deinem Heimnetz erreichbar ist. Die öffnest du im Browser: auf demselben Gerät oder auf Handy und Tablet im WLAN.
+
+SolarChronicle fragt die Werte direkt beim Wechselrichter ab und speichert sie in einer Datenbank-Datei auf diesem Gerät. Die Daten gehören dir: Du kannst sie jederzeit sichern, als CSV exportieren oder mit auf ein anderes Gerät umziehen.
 
 ## Was SolarChronicle kann
 
@@ -15,16 +30,19 @@
 
 ## Herunterladen
 
-Alle Dateien findest du rechts unter **[Releases](../../releases/latest)**.
+### Welche Installation passt zu mir?
 
-| Wofür | Datei | Anleitung |
+| Du hast … | Dann nimm … | Anleitung |
 |---|---|---|
-| Windows 10/11 | `SolarChronicle-Setup-<Version>.exe` | [Installation unter Windows](docs/installation-windows.md) |
-| Docker (PC, Linux, Raspberry Pi) | Image `ghcr.io/benefitsforthepeople/solarchronicle` | [Installation mit Docker](docs/installation-docker.md) |
-| Synology NAS | dasselbe Image | [Installation auf einer Synology](docs/installation-synology.md) |
-| Zum Ausdrucken | `SolarChronicle-*.pdf` | alle Anleitungen als PDF |
+| einen Windows-PC – **die einfachste Wahl** | den Windows-Installer `SolarChronicle-Setup-<Version>.exe` | [Installation unter Windows](docs/installation-windows.md) |
+| eine Synology-NAS, die ohnehin rund um die Uhr läuft | das Docker-Image, eingerichtet per Mausklick im Container Manager | [Installation auf einer Synology](docs/installation-synology.md) |
+| einen Raspberry Pi, Linux-Rechner oder Docker Desktop | das Docker-Image `ghcr.io/benefitsforthepeople/solarchronicle` | [Installation mit Docker](docs/installation-docker.md) |
 
-Danach geht es im **[Handbuch](docs/handbuch.md)** weiter.
+Die Windows-Datei und alle Anleitungen als PDF zum Ausdrucken findest du unter **[Releases](../../releases/latest)** (bei GitHub rechts auf der Seite). Für Docker und Synology musst du nichts herunterladen – das erledigt die Anleitung.
+
+Nach der Installation geht es im **[Handbuch](docs/handbuch.md)** weiter: Einrichten, Bedienung, Zugriff vom Handy, Sichern und Umziehen.
+
+> **Zurück zu dieser Seite** kommst du bei GitHub immer über den Namen **SolarChronicle** oben links oder diesen Link: [github.com/BenefitsForThePeople/SolarChronicle](https://github.com/BenefitsForThePeople/SolarChronicle)
 
 ## Ist die Datei sicher?
 
@@ -55,4 +73,4 @@ Fehler und Wünsche gerne über **[Issues](../../issues)** melden. Da es ein Hob
 
 ## Lizenz und Hinweise
 
-Siehe [LIZENZ-UND-HINWEISE.txt](LIZENZ-UND-HINWEISE.txt). Der Quellcode ist nicht öffentlich; dieses Repository enthält nur die fertigen Programme und die Anleitungen.
+Kostenlos für deine eigene Anlage – die genauen Nutzungsbedingungen stehen in [LIZENZ-UND-HINWEISE.txt](LIZENZ-UND-HINWEISE.txt). Der Quellcode ist nicht öffentlich; dieses Repository enthält nur die fertigen Programme und die Anleitungen.

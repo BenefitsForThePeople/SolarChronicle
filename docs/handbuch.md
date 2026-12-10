@@ -32,6 +32,43 @@ SolarChronicle ist eine Webseite, die dein eigener Rechner bereitstellt. Du öff
 
 Die Seite passt sich an jede Bildschirmgröße an – hochkant wie quer.
 
+### Mit Handy oder Tablet öffnen
+
+Handy oder Tablet müssen im **selben WLAN** sein wie der Rechner, auf dem SolarChronicle läuft – nicht im Gäste-WLAN und nicht über Mobilfunk.
+
+**1. Die Adresse des Rechners herausfinden**
+
+- **Windows:** Windows-Taste → `cmd` eingeben → Eingabetaste → `ipconfig` eingeben. Die Adresse steht bei **IPv4-Adresse**, z. B. `192.168.178.21`.
+- **Synology:** dieselbe Adresse, mit der du dich bei der NAS anmeldest (ohne `:5000`).
+- **FRITZ!Box:** *Heimnetz → Netzwerk* zeigt alle Geräte mit ihren Adressen. Tipp: Dort beim Rechner „Diesem Netzwerkgerät immer die gleiche IPv4-Adresse zuweisen“ anhaken, dann ändert sich die Adresse nie.
+
+**2. Im Browser des Handys öffnen:** `http://192.168.178.21:5007` (mit deiner Adresse). Am besten gleich als Lesezeichen speichern oder über „Zum Startbildschirm hinzufügen“ wie eine App ablegen.
+
+**3. Klappt es nicht? Dann blockiert meist die Windows-Firewall.**
+
+Der Windows-Installer bietet dafür die Option **„Zugriff aus dem Heimnetz erlauben“**. Sie öffnet Port 5007 **nur für private Netzwerke** – also für dein Heimnetz, nicht für öffentliche WLANs im Café oder Hotel. Hast du den Haken nicht gesetzt, führe den Installer einfach noch einmal aus.
+
+Von Hand geht es so (auch für Docker Desktop oder einen anderen Port):
+
+1. Windows-Taste → `PowerShell` eingeben → Rechtsklick → **Als Administrator ausführen**.
+2. Diesen Befehl einfügen (bei anderem Port die `5007` ersetzen) und mit der Eingabetaste bestätigen:
+
+   ```powershell
+   New-NetFirewallRule -DisplayName "SolarChronicle" -Direction Inbound -Action Allow -Protocol TCP -LocalPort 5007 -Profile Private
+   ```
+
+3. Prüfen, dass dein Heimnetz in Windows als **privat** gilt: *Einstellungen → Netzwerk und Internet → WLAN bzw. Ethernet → dein Netzwerk → Netzwerkprofiltyp: Privates Netzwerk*. Bei „Öffentlich“ greift die Regel absichtlich nicht.
+
+Die Regel lässt sich jederzeit wieder entfernen: `Remove-NetFirewallRule -DisplayName "SolarChronicle"` (ebenfalls als Administrator). Beim Deinstallieren von SolarChronicle wird sie automatisch entfernt.
+
+**Synology:** Nur wenn du die Firewall der NAS eingeschaltet hast, braucht es eine Regel – siehe [Installation auf einer Synology](installation-synology.md#firewall-der-nas).
+
+### Von unterwegs zugreifen
+
+**Richte im Router keine Portfreigabe für SolarChronicle ein.** SolarChronicle hat (noch) keine Anmeldung – mit einer Portfreigabe könnte jeder im Internet deine Werte sehen und die Einstellungen ändern.
+
+Wer unterwegs nachsehen möchte, nutzt stattdessen das **VPN seines Routers**. Damit ist das Handy unterwegs so, als wäre es zu Hause im WLAN, und die Verbindung ist verschlüsselt. Bei der FRITZ!Box heißt das *Internet → Freigaben → VPN (WireGuard)*; AVM beschreibt die Einrichtung Schritt für Schritt. Danach öffnest du SolarChronicle unterwegs mit derselben Adresse wie zu Hause.
+
 ### Die Adresse des Wechselrichters
 
 SolarChronicle muss wissen, unter welcher IP-Adresse dein Wechselrichter im Heimnetz erreichbar ist, z. B. `192.168.178.20`.
@@ -41,6 +78,14 @@ SolarChronicle muss wissen, unter welcher IP-Adresse dein Wechselrichter im Heim
 - **RCT Power App:** in den Geräte- bzw. Netzwerkinformationen.
 
 Eingetragen wird die Adresse unter [Einstellungen](#5-einstellungen).
+
+### Der Hinweis beim ersten Öffnen
+
+Beim allerersten Öffnen begrüßt dich SolarChronicle mit einem kurzen Hinweis: kostenlos für deine eigene Anlage, nicht erlaubt ist, damit Geld zu verdienen (die [Nutzungsbedingungen](../LIZENZ-UND-HINWEISE.txt) im Wortlaut).
+
+Dort fragt SolarChronicle auch, ob es **nach neuen Versionen sehen** darf. Setzt du den Haken, fragt es einmal am Tag bei GitHub nach der neuesten Versionsnummer – das ist die einzige Anfrage ins Internet, von dir wird dabei nichts übertragen. Ohne Haken wird nie nachgesehen. Ändern kannst du das jederzeit unter [Version und Updates](#version-und-updates).
+
+Mit **Verstanden** verschwindet der Hinweis und erscheint nicht wieder.
 
 ### Die Frage beim Öffnen
 
@@ -205,6 +250,24 @@ SolarChronicle ist standardmäßig unter Port **5007** erreichbar (`http://<Adre
 
 Vergiss nicht, unten auf **Speichern** zu klicken.
 
+### Version und Updates
+
+Hier steht, welche Version installiert ist.
+
+- **Täglich nachsehen** – SolarChronicle fragt einmal am Tag bei GitHub nach der neuesten Versionsnummer. Von dir wird dabei nichts übertragen: keine Werte, keine Einstellungen, keine Kennung.
+- **Nicht nachsehen** – SolarChronicle geht nie ins Internet. Neue Versionen findest du dann selbst auf der [Download-Seite](https://github.com/BenefitsForThePeople/SolarChronicle/releases/latest).
+- **Jetzt nachsehen** – fragt einmalig sofort nach, auch wenn die tägliche Prüfung aus ist.
+
+Gibt es eine neue Version, erscheint oben ein Hinweis mit Link zur Download-Seite. **Installiert wird nichts von selbst** – du entscheidest, ob und wann:
+
+- **Windows:** den neuen Installer herunterladen und über die alte Version installieren.
+- **Docker:** im Ordner der `compose.yaml` `docker compose pull` und dann `docker compose up -d`.
+- **Synology:** wie in der [Synology-Anleitung](installation-synology.md#aktualisieren) beschrieben.
+
+Deine Daten bleiben bei jedem Update erhalten. Mit **Ausblenden** verschwindet der Hinweis; erst eine noch neuere Version wird wieder angezeigt.
+
+Diese Einstellung wirkt sofort, ohne Speichern.
+
 ---
 
 ## 6. Die Begriffe erklärt
@@ -245,7 +308,7 @@ Das ist der Strom, den du *nicht* kaufen musstest. Multipliziert mit deinem Stro
 
 **SolarChronicle liest nur.** Es ändert keine Einstellungen am Wechselrichter und löscht dort nichts. Das ist im Programm fest gesperrt: Jede Anfrage, die keine reine Leseabfrage ist, wird verweigert, bevor sie die Anlage erreicht.
 
-**Nichts geht ins Internet.** Alle Werte bleiben auf deinem Rechner bzw. deiner NAS. SolarChronicle meldet nichts „nach Hause“.
+**Nichts geht ins Internet.** Alle Werte bleiben auf deinem Rechner bzw. deiner NAS. SolarChronicle meldet nichts „nach Hause“. Einzige Ausnahme, nur wenn du sie einschaltest: die tägliche Frage nach der neuesten Versionsnummer (siehe [Version und Updates](#version-und-updates)).
 
 **Wo die Daten liegen:**
 
@@ -256,6 +319,21 @@ Das ist der Strom, den du *nicht* kaufen musstest. Multipliziert mit deinem Stro
 | Synology | `docker/solarchronicle/data` |
 
 Darin liegen die Datenbank `solarchronicle.db` und die Einstellungen `solarchronicle.settings.json`. **Diesen Ordner solltest du regelmäßig sichern.**
+
+### Auf ein anderes Gerät umziehen
+
+Deine gesammelten Werte kannst du jederzeit mitnehmen – zum Beispiel vom Windows-PC auf eine Synology. Es sind nur zwei Dateien.
+
+1. **SolarChronicle am alten Ort beenden.** Das ist wichtig: Solange es läuft, liegen die neuesten Werte noch in Nebendateien (`solarchronicle.db-wal`, `-shm`). Beim Beenden schreibt SolarChronicle sie in die Datenbank zurück.
+   - Windows als Programm: das schwarze Fenster schließen.
+   - Windows als Dienst: Windows-Taste → „Dienste“ → **SolarChronicle** → **Beenden**.
+   - Docker: `docker compose stop` · Synology: Container Manager → Projekt → **Aktion → Stoppen**.
+2. **Die Dateien kopieren:** `solarchronicle.db` und `solarchronicle.settings.json` aus dem alten Datenordner (siehe Tabelle oben). Liegen dort noch `-wal`/`-shm`-Dateien, kopiere sie mit.
+3. **Am neuen Ort installieren**, einmal starten und wieder beenden bzw. stoppen. Dabei entsteht der Datenordner.
+4. **Die Dateien in den neuen Datenordner legen** und vorhandene Dateien ersetzen. Auf der Synology geht das mit der **File Station**: Ordner `docker/solarchronicle/data` öffnen → **Hochladen → Überschreiben**.
+5. **Am neuen Ort starten.** Alle Werte und Einstellungen sind wieder da.
+
+Lass SolarChronicle danach am alten Ort aus (bzw. deinstalliere es dort), damit nicht zwei Geräte gleichzeitig den Wechselrichter abfragen.
 
 **Zugriff im Heimnetz:** SolarChronicle hat (noch) keine Anmeldung. Jeder in deinem Heimnetz, der die Adresse kennt, kann die Seite öffnen und die Einstellungen ändern. Gib SolarChronicle deshalb **nicht ins Internet frei** (keine Portfreigabe im Router).
 
@@ -276,7 +354,7 @@ Kleine Unterschiede durch Rundung und Zeitpunkt der Abfrage sind normal. Maßgeb
 Besser nicht: Der Wechselrichter nimmt nur wenige Verbindungen gleichzeitig an. Lass SolarChronicle an einer Stelle laufen und öffne es von allen anderen Geräten über den Browser.
 
 **Wie wechsle ich von Windows auf Docker oder eine NAS?**
-SolarChronicle am alten Ort beenden, den Datenordner (siehe [oben](#7-deine-daten-und-deine-anlage)) in den Datenordner am neuen Ort kopieren, dann dort starten.
+Ganz einfach, die Werte kommen mit – siehe [Auf ein anderes Gerät umziehen](#auf-ein-anderes-gerät-umziehen).
 
 **Ist die Datei sicher? Windows warnt vor einem unbekannten Herausgeber.**
 Die Dateien sind nicht digital signiert, weil sich ein Zertifikat für ein privates Projekt nicht lohnt. Prüfe die Prüfsumme und den VirusTotal-Bericht, wie in der [Übersicht](../README.md#ist-die-datei-sicher) beschrieben.

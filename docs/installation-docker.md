@@ -4,6 +4,8 @@ Docker ist ideal, wenn SolarChronicle dauerhaft auf einem Rechner laufen soll, d
 
 Keine Angst vor Docker: Du brauchst nur **eine Datei** (`compose.yaml`) und **zwei Befehle**.
 
+> Auch mit Docker bleibt alles bei dir: Aus dem Internet wird nur einmal das Programm geladen (und später Updates, wenn du sie anstößt). SolarChronicle selbst schickt nichts ins Netz (auf Wunsch fragt es nur einmal am Tag nach der neuesten Versionsnummer).
+
 ## Was ist Docker – in einem Satz
 
 Docker startet Programme in einem abgeschlossenen „Container“, der alles mitbringt, was das Programm braucht. Du installierst also kein .NET und nichts anderes – nur Docker selbst.
@@ -35,13 +37,45 @@ docker compose version
 
 Beide Befehle sollten eine Versionsnummer zeigen.
 
-### Windows oder Mac
-
-Installiere **Docker Desktop** von [docker.com](https://www.docker.com/products/docker-desktop/) und starte es einmal. Unter Windows wird dabei WSL 2 eingerichtet; ein Neustart kann nötig sein.
+### Windows (Docker Desktop)
 
 > Unter Windows ist der [Windows-Installer](installation-windows.md) meist die einfachere Wahl. Docker Desktop lohnt sich, wenn du ohnehin damit arbeitest.
 
+Docker Desktop braucht das **Windows-Subsystem für Linux (WSL)**. Beides ist in etwa 15 Minuten eingerichtet:
+
+1. **WSL installieren:** Windows-Taste → `PowerShell` eingeben → Rechtsklick → **Als Administrator ausführen**. Dann eingeben:
+
+   ```powershell
+   wsl --install
+   ```
+
+2. **Den PC neu starten.** Das ist nötig – vorher läuft Docker nicht, auch wenn die Installation schon „erfolgreich“ meldet.
+3. **Docker Desktop installieren:** wieder PowerShell als Administrator öffnen und eingeben:
+
+   ```powershell
+   winget install Docker.DockerDesktop
+   ```
+
+   Alternativ den Installer von [docker.com](https://www.docker.com/products/docker-desktop/) herunterladen und ausführen.
+4. **Docker Desktop starten** (Startmenü) und die Lizenzbedingungen bestätigen. Eine Anmeldung bei Docker ist nicht nötig – einfach überspringen.
+5. Warten, bis unten links **„Engine running“** steht. Beim ersten Mal kann das ein, zwei Minuten dauern.
+
 > Docker Desktop ist für private Nutzung kostenlos. Für größere Firmen verlangt Docker eine Lizenz – das betrifft dich als Privatperson nicht.
+
+Unter Windows legst du den Ordner aus Schritt 2 so an (normale PowerShell, kein Administrator nötig):
+
+```powershell
+mkdir $HOME\solarchronicle; cd $HOME\solarchronicle
+notepad compose.yaml
+```
+
+Den Inhalt aus Schritt 2 in den Editor kopieren, **Speichern**, Editor schließen. Die Befehle aus Schritt 3 und „Alltag“ funktionieren in der PowerShell genauso, immer im Ordner `solarchronicle`.
+
+Damit Handy und Tablet SolarChronicle erreichen, braucht es eventuell noch eine Freigabe in der Windows-Firewall – siehe [Handbuch](handbuch.md#mit-handy-oder-tablet-öffnen).
+
+### Mac
+
+Installiere **Docker Desktop** von [docker.com](https://www.docker.com/products/docker-desktop/) und starte es einmal.
 
 ## 2. Ordner und compose.yaml anlegen
 
@@ -122,6 +156,10 @@ docker compose stop
 cp -a data "data-sicherung-$(date +%F)"
 docker compose start
 ```
+
+### Bestehende Daten übernehmen
+
+Du hattest SolarChronicle vorher schon unter Windows oder auf einem anderen Gerät? Deine Werte kommen mit: Die Dateien `solarchronicle.db` und `solarchronicle.settings.json` in den Ordner `data` legen, während der Container gestoppt ist. Schritt für Schritt: [Auf ein anderes Gerät umziehen](handbuch.md#auf-ein-anderes-gerät-umziehen).
 
 ### Bestimmte Version statt „latest“
 

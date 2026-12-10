@@ -7,6 +7,28 @@ SolarChronicle ist ein privates Hobbyprojekt. Es wird kostenlos und ohne
 Gewährleistung zur Verfügung gestellt. Es steht keine Firma dahinter und es
 gibt keinen Anspruch auf Support, Fehlerbehebung oder Weiterentwicklung.
 
+Nutzungsbedingungen
+-------------------
+SolarChronicle darf jeder kostenlos nutzen, um seine eigene Solaranlage im
+Blick zu behalten – am Wohnhaus genauso wie auf dem eigenen Betriebsgebäude,
+also auch als Landwirt oder Handwerksbetrieb.
+
+Du darfst SolarChronicle unverändert und kostenlos weitergeben, am liebsten
+als Link auf die offizielle Seite:
+https://github.com/BenefitsForThePeople/SolarChronicle
+
+Nicht erlaubt ist, mit SolarChronicle Geld zu verdienen:
+- es zu verkaufen, zu vermieten oder gegen Geld weiterzugeben,
+- es in eigene Produkte oder Dienste einzubauen,
+- es als Dienstleistung für Kunden einzusetzen, z. B. als Solarteur,
+  Installations-, Wartungs- oder Verwaltungsfirma, die damit Anlagen ihrer
+  Kunden überwacht.
+Auch das Verändern oder Zurückentwickeln des Programms ist nicht erlaubt,
+soweit das Gesetz es nicht ausdrücklich gestattet.
+
+Wer SolarChronicle anders nutzen möchte, kann über GitHub anfragen.
+Alle Rechte bleiben beim Urheber.
+
 Warum Windows vor dieser Datei warnt
 ------------------------------------
 Das Installationsprogramm ist nicht digital signiert. Ein Signatur-Zertifikat
@@ -27,6 +49,9 @@ Was SolarChronicle mit deiner Anlage macht
   (einstellbar: jedes Mal fragen, automatisch oder nur auf Knopfdruck).
 - Alle Daten bleiben auf deinem Rechner. Es wird nichts ins Internet
   übertragen.
+- Einzige Ausnahme, nur wenn du sie einschaltest: Einmal am Tag fragt
+  SolarChronicle bei GitHub nach der neuesten Versionsnummer. Dabei wird
+  nichts von dir übertragen, und installiert wird nichts von selbst.
 
 Haftungsausschluss
 ------------------
@@ -42,5 +67,8 @@ unterstützten Geräte genannt.
 Verwendete Software
 -------------------
 SolarChronicle nutzt Microsoft .NET (MIT-Lizenz) und SQLite (gemeinfrei).
+Das Docker-Image baut auf dem offiziellen .NET-Image von Microsoft auf
+(Ubuntu, mcr.microsoft.com/dotnet/aspnet); die Lizenzen der darin enthaltenen
+Pakete gelten unverändert.
 Der Installer wurde mit Inno Setup erstellt (Copyright Jordan Russell und
 Martijn Laan).
