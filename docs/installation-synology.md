@@ -9,6 +9,7 @@ Die Bezeichnungen beziehen sich auf **DSM 7.2**. In anderen Versionen können Me
 ## Was du brauchst
 
 - Eine Synology, auf der das Paket **Container Manager** verfügbar ist. Das sind die meisten Plus-Modelle (z. B. DS220+, DS224+, DS923+) und einige andere. Ob dein Modell dabei ist, zeigt das Paket-Zentrum: Findest du dort „Container Manager“, passt es.
+  - Gibt es bei dir nur das Paket **„Docker“** (ältere Synology mit DSM 6 oder 7.1)? Dann versuch es mit dem Weg unter [Ältere Synology mit dem Paket „Docker“](#ältere-synology-mit-dem-paket-docker).
 - Ein Benutzerkonto mit Administrator-Rechten auf der NAS
 - Die **IP-Adresse des Wechselrichters** (siehe [Handbuch](handbuch.md#die-adresse-des-wechselrichters))
 - Die NAS im selben Heimnetz wie der Wechselrichter
@@ -90,6 +91,49 @@ In SolarChronicle links auf **Einstellungen**:
 4. **Speichern**.
 
 Fertig! Mehr zur Bedienung im [Handbuch](handbuch.md).
+
+## Ältere Synology mit dem Paket „Docker“
+
+> **Ein Versuch mit vorsichtigem Optimismus:** Dieser Weg ist für ältere Synology-Modelle, auf denen es statt „Container Manager“ nur das Paket **„Docker“** gibt (DSM 6 oder DSM 7.1). Er ist **noch nicht auf allen Geräten erprobt**. Gut möglich, dass es klappt – aber versprechen können wir es nicht. Wenn es nicht funktioniert, freuen wir uns über eine [Meldung](https://github.com/BenefitsForThePeople/SolarChronicle/issues/new/choose) mit Modell und DSM-Version.
+
+**Voraussetzungen**
+
+- Synology mit **Intel- oder AMD-Prozessor** (64 Bit) und dem Paket **Docker** im Paket-Zentrum. Den Prozessor zeigt *Systemsteuerung → Info-Center*.
+- Möglichst **1 GB Arbeitsspeicher** oder mehr.
+
+Im alten Docker-Paket gibt es keinen Menüpunkt „Projekt“. Deshalb wird SolarChronicle hier aus einer Datei geladen und von Hand eingerichtet – ebenfalls ganz ohne Terminal.
+
+**1. Ordner anlegen und Schreibrechte geben**
+
+1. **File Station** → Ordner **docker** → Ordner `solarchronicle` und darin `data` anlegen (wie in [Schritt 2](#2-ordner-für-solarchronicle-anlegen)).
+2. Rechtsklick auf `data` → **Eigenschaften → Berechtigung → Erstellen**.
+3. Benutzer oder Gruppe: **Everyone** (bzw. „Jeder“) → Haken bei **Lesen** und **Schreiben** → **OK** → **OK**.
+
+> Das ist nötig, weil SolarChronicle sonst nicht in den Ordner schreiben darf. Die Freigabe gilt nur für diesen einen Ordner.
+
+**2. Programm-Datei herunterladen**
+
+Auf der [Download-Seite](https://github.com/BenefitsForThePeople/SolarChronicle/releases/latest) die Datei `solarchronicle-<Version>-amd64.tar` auf deinen PC laden (gut 70 MB).
+
+**3. In Docker laden**
+
+**Docker** öffnen → links **Image** → **Hinzufügen → Aus Datei hinzufügen** → die heruntergeladene `.tar`-Datei auswählen. Das Hochladen dauert einen Moment.
+
+**4. Container einrichten und starten**
+
+1. Das Image `solarchronicle` auswählen → **Starten**.
+2. Containername: `solarchronicle` → **Erweiterte Einstellungen**:
+   - Reiter **Erweiterte Einstellungen**: **Automatischen Neustart aktivieren** anhaken.
+   - Reiter **Volume**: **Ordner hinzufügen** → `docker/solarchronicle/data` → Mount-Pfad: `/data`
+   - Reiter **Port-Einstellungen**: Lokaler Port `5007`, Container-Port `5007`, Typ TCP
+   - Reiter **Umgebung**: Variable `TZ` mit dem Wert `Europe/Berlin` hinzufügen
+3. **Übernehmen** → **Weiter** → **Fertig**.
+
+Danach im Browser **`http://<IP-der-NAS>:5007`** öffnen und weiter wie unter [5. Einrichten](#5-einrichten).
+
+**Klappt es nicht?** Unter **Docker → Container → solarchronicle → Details → Protokoll** stehen die Meldungen. Schick sie uns gern mit Modell und DSM-Version – entweder als [Meldung bei GitHub](https://github.com/BenefitsForThePeople/SolarChronicle/issues/new/choose) oder per E-Mail an **SolarChronicle@habmalnefrage.de**.
+
+**Aktualisieren** geht bei diesem Weg so: neue `.tar`-Datei herunterladen und wie oben in Docker laden, den alten Container stoppen und löschen, dann einen neuen mit denselben Einstellungen anlegen. Deine Daten im Ordner `data` bleiben dabei erhalten.
 
 ## Bestehende Daten übernehmen (z. B. vom Windows-PC)
 

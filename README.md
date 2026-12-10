@@ -1,4 +1,4 @@
-# SolarChronicle
+ – für ältere Modelle mit dem Paket „Docker“ gibt es einen [eigenen Weg zum Ausprobieren](docs/installation-synology.md#ältere-synology-mit-dem-paket-docker)# SolarChronicle
 
 **Die Chronik deiner Solaranlage** – Live-Werte, Verläufe und Auswertungen für Wechselrichter von **RCT Power**, ganz ohne Cloud. Alles bleibt bei dir im Heimnetz.
 
