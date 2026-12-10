@@ -1,0 +1,124 @@
+# Installation unter Windows
+
+Diese Anleitung führt dich Schritt für Schritt durch die Installation auf einem Windows-PC. Du brauchst etwa 10 Minuten.
+
+## Was du brauchst
+
+- Windows 10 (ab Version 1809) oder Windows 11, 64 Bit
+- Einen PC im selben Heimnetz wie dein Wechselrichter
+- Die **IP-Adresse des Wechselrichters**, z. B. `192.168.178.20` – siehe [Die Adresse des Wechselrichters finden](#die-adresse-des-wechselrichters-finden)
+- Administrator-Rechte für die Installation (Windows fragt einmal nach)
+
+Ein installiertes .NET brauchst du nicht – alles Nötige ist im Installer enthalten.
+
+## Programm oder Dienst?
+
+Der Installer fragt, wie SolarChronicle laufen soll. Beides nutzt dieselben Daten; du kannst später umsteigen, indem du den Installer erneut ausführst.
+
+| | Als Programm | Als Windows-Dienst |
+|---|---|---|
+| Startet | wenn du es startest | automatisch mit Windows, auch ohne Anmeldung |
+| Läuft | bis du das Fenster schließt | dauerhaft im Hintergrund |
+| Gut für | gelegentliches Nachsehen | PC, der ohnehin dauernd läuft – sichert die Verläufe lückenlos |
+| Sichtbar als | schwarzes Fenster mit Meldungen | nichts; geöffnet wird im Browser |
+
+> **Tipp:** Der Wechselrichter überschreibt seine 5-Minuten-Werte nach rund 90 Tagen. Wer keine Lücken möchte, sollte SolarChronicle mindestens alle paar Wochen laufen lassen – oder als Dienst einrichten.
+
+## 1. Herunterladen
+
+1. Öffne die Seite **[Releases](../../../releases/latest)**.
+2. Lade `SolarChronicle-Setup-<Version>.exe` herunter, dazu `SHA256SUMS.txt`.
+3. Optional, aber empfohlen: [Prüfsumme kontrollieren](../README.md#ist-die-datei-sicher).
+
+Manche Browser (z. B. Edge) melden „wird selten heruntergeladen“. Klicke dann auf die drei Punkte neben dem Download → **Beibehalten** → **Trotzdem beibehalten**.
+
+## 2. Warnung von Windows bestätigen
+
+Weil die Datei nicht digital signiert ist, zeigt Windows beim Start:
+
+> **Der Computer wurde durch Windows geschützt** – Microsoft Defender SmartScreen hat den Start einer unbekannten App verhindert.
+
+Das ist bei privaten Programmen ohne gekauftes Zertifikat normal. So geht es weiter:
+
+1. Klicke auf **Weitere Informationen**.
+2. Prüfe: Bei „App“ steht `SolarChronicle-Setup-<Version>.exe`, bei „Herausgeber“ **Unbekannter Herausgeber**.
+3. Klicke auf **Trotzdem ausführen**.
+4. Die Frage der Benutzerkontensteuerung („Möchten Sie zulassen, dass…“) mit **Ja** beantworten.
+
+## 3. Installer durchlaufen
+
+1. **Hinweise** lesen („von privat für privat“) → **Weiter**.
+2. **Zielordner**: Vorgabe `C:\Program Files\SolarChronicle` übernehmen → **Weiter**.
+3. **Weitere Optionen** wählen:
+   - **Als Windows-Dienst einrichten** – Haken setzen, wenn SolarChronicle dauerhaft laufen soll (siehe oben).
+   - **Zugriff aus dem Heimnetz erlauben** – Haken lassen, wenn du auch mit Handy oder Tablet zugreifen möchtest. Es wird eine Firewall-Regel nur für *private* Netzwerke (Heimnetz) angelegt, nicht für öffentliche WLANs.
+   - **Symbol auf dem Desktop** – nach Wunsch.
+4. **Installieren** → **Fertigstellen**.
+
+Am Ende startet SolarChronicle und dein Browser öffnet sich mit `http://localhost:5007`.
+
+## 4. Wechselrichter eintragen
+
+1. Im Dashboard steht oben „Kein Wechselrichter eingetragen“. Klicke auf **Adresse eintragen** (oder links auf **Einstellungen**).
+2. Trage die IP-Adresse ein, z. B. `192.168.178.20`.
+3. Klicke auf **Verbindung prüfen**. Erscheint „Verbunden: PV … W, Akku … %“, stimmt alles.
+4. Wähle, wann die **Verläufe abgerufen** werden sollen – Vorgabe ist „Beim Öffnen fragen“.
+5. Optional: Namen der Strings eintragen, z. B. „Südseite“ und „Westseite“.
+6. **Speichern**.
+
+Nach kurzer Zeit erscheinen die Live-Werte im Dashboard. Beim ersten Abruf der Verläufe holt SolarChronicle bis zu 90 Tage aus dem Wechselrichter – das kann eine Weile dauern. Du kannst die App währenddessen normal benutzen.
+
+## Mit Handy oder Tablet öffnen
+
+Öffne im Browser des Handys `http://<IP-Adresse-des-PCs>:5007`, z. B. `http://192.168.178.21:5007`.
+
+Die IP-Adresse des PCs findest du so: Startmenü → „cmd“ eingeben → Eingabetaste → `ipconfig` eingeben. Unter deiner Netzwerkverbindung steht sie bei **IPv4-Adresse**.
+
+> Lege dir die Seite auf dem Handy als Lesezeichen oder über „Zum Startbildschirm hinzufügen“ ab.
+
+Klappt es nicht? Siehe [Probleme lösen](#probleme-lösen).
+
+## Wo liegen meine Daten?
+
+Alle Daten – Datenbank und Einstellungen – liegen in **`C:\ProgramData\SolarChronicle`**. Im Startmenü gibt es dafür den Eintrag **SolarChronicle → Datenordner**.
+
+- **Sichern:** SolarChronicle beenden (bzw. Dienst anhalten) und den Ordner kopieren.
+- **Umziehen auf einen neuen PC:** SolarChronicle dort installieren, beenden, den gesicherten Ordner hineinkopieren, wieder starten.
+- **Deinstallieren** lässt den Datenordner absichtlich stehen. Wer ihn nicht mehr braucht, löscht ihn von Hand.
+
+## Aktualisieren
+
+Neue Version herunterladen und einfach installieren – über die alte Version drüber. Der Dienst wird dabei kurz angehalten, die Daten bleiben erhalten.
+
+## Deinstallieren
+
+**Einstellungen → Apps → Installierte Apps → SolarChronicle → Deinstallieren.** Dienst und Firewall-Regel werden entfernt, der Datenordner bleibt (siehe oben).
+
+## Die Adresse des Wechselrichters finden
+
+Eine dieser Möglichkeiten führt meist zum Ziel:
+
+- **Router**: In der Übersicht der verbundenen Geräte (FRITZ!Box: *Heimnetz → Netzwerk*) nach einem Gerät suchen, das nach dem Wechselrichter benannt ist. Tipp: Dort auch „Diesem Netzwerkgerät immer die gleiche IPv4-Adresse zuweisen“ aktivieren, damit sich die Adresse nicht ändert.
+- **RCT Power App**: In den Geräte-Informationen bzw. Netzwerkeinstellungen des Wechselrichters.
+
+## Probleme lösen
+
+**„Wechselrichter nicht erreichbar“**
+- Stimmt die IP-Adresse? Mit „Verbindung prüfen“ in den Einstellungen testen.
+- Ist der Wechselrichter im selben Netz wie der PC? Gäste-WLAN trennt Geräte voneinander.
+- Läuft gerade die **RCT Power App** auf einem Handy? Der Wechselrichter nimmt nur wenige gleichzeitige Verbindungen an. App schließen und kurz warten.
+- Der Wechselrichter antwortet gelegentlich verzögert. SolarChronicle wiederholt Anfragen selbstständig; einzelne Aussetzer sind normal.
+
+**Handy erreicht die Seite nicht**
+- Bei der Installation die Option „Zugriff aus dem Heimnetz erlauben“ gewählt? Sonst den Installer erneut ausführen und den Haken setzen.
+- Ist das Netzwerk des PCs als **privat** eingestuft? Windows-Einstellungen → Netzwerk und Internet → Ethernet bzw. WLAN → Netzwerkprofiltyp: **Privates Netzwerk**.
+- Handy im selben WLAN (nicht im Gäste-WLAN, nicht über Mobilfunk)?
+
+**Das Programm-Fenster schließt sich sofort**
+- Läuft SolarChronicle bereits als Dienst? Dann ist Port 5007 belegt. Öffne einfach `http://localhost:5007` im Browser.
+
+**Dienst prüfen**
+- Windows-Taste → „Dienste“ → **SolarChronicle**. Dort lässt er sich anhalten, starten und sehen, ob er läuft. Meldungen des Dienstes stehen in der **Ereignisanzeige** unter *Windows-Protokolle → Anwendung*, Quelle „SolarChronicle“.
+
+**Anderen Port verwenden**
+- In `C:\Program Files\SolarChronicle\appsettings.json` die Zeile `"Urls": "http://*:5007"` anpassen, z. B. auf `5080`. Danach SolarChronicle neu starten. Achtung: Die Firewall-Regel des Installers gilt nur für 5007.

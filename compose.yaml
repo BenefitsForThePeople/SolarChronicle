@@ -1,0 +1,22 @@
+# SolarChronicle mit Docker Compose
+# Anleitung: docs/installation-docker.md (PC/Linux) und docs/installation-synology.md (Synology)
+#
+# Starten:      docker compose up -d
+# Aktualisieren: docker compose pull && docker compose up -d
+# Danach im Browser: http://<Adresse-des-Rechners>:5007
+
+services:
+  solarchronicle:
+    image: ghcr.io/benefitsforthepeople/solarchronicle:latest
+    container_name: solarchronicle
+    restart: unless-stopped
+    ports:
+      - "5007:5007"            # links: Port am Rechner/NAS, rechts nicht ändern
+    volumes:
+      - ./data:/data           # Datenbank und Einstellungen liegen im Ordner „data“ neben dieser Datei
+    environment:
+      - TZ=Europe/Berlin       # Zeitzone deiner Anlage
+    # Die App läuft im Container als root, damit sie in den Ordner „data“ schreiben darf –
+    # das erspart auf NAS-Systemen den häufigsten Fehler (fehlende Schreibrechte).
+    # Sie braucht keine weiteren Rechte und kommt nur an diesen einen Ordner heran.
+    user: "0:0"

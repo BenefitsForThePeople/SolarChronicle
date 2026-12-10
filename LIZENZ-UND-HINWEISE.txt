@@ -1,0 +1,46 @@
+SolarChronicle – Die Chronik deiner Solaranlage
+================================================
+
+VON PRIVAT FÜR PRIVAT
+
+SolarChronicle ist ein privates Hobbyprojekt. Es wird kostenlos und ohne
+Gewährleistung zur Verfügung gestellt. Es steht keine Firma dahinter und es
+gibt keinen Anspruch auf Support, Fehlerbehebung oder Weiterentwicklung.
+
+Warum Windows vor dieser Datei warnt
+------------------------------------
+Das Installationsprogramm ist nicht digital signiert. Ein Signatur-Zertifikat
+kostet mehrere hundert Euro im Jahr und lohnt sich für ein privates Projekt
+nicht. Windows zeigt deshalb beim ersten Start „Der Computer wurde durch
+Windows geschützt“ bzw. „Unbekannter Herausgeber“ an.
+
+Ob die Datei unverändert ist, kannst du selbst prüfen: Zu jeder Version gibt
+es eine Prüfsumme (SHA-256) und einen Bericht von VirusTotal. Wie das geht,
+steht im Handbuch unter „Ist die Datei sicher?“.
+
+Was SolarChronicle mit deiner Anlage macht
+------------------------------------------
+- Es LIEST Werte aus dem Wechselrichter (RCT Power) über dein Heimnetz.
+- Es ändert und löscht NICHTS in der Anlage. Andere Anfragen als Lese-
+  abfragen sind im Programm gesperrt.
+- Gespeicherte Verläufe werden nur abgerufen, wenn du zustimmst
+  (einstellbar: jedes Mal fragen, automatisch oder nur auf Knopfdruck).
+- Alle Daten bleiben auf deinem Rechner. Es wird nichts ins Internet
+  übertragen.
+
+Haftungsausschluss
+------------------
+Die Nutzung erfolgt auf eigene Verantwortung. Für Schäden an Hard- oder
+Software, Datenverlust oder falsch angezeigte Werte wird keine Haftung
+übernommen, soweit gesetzlich zulässig. Die angezeigten Werte ersetzen
+keine geeichte Messung und keine Abrechnung des Netzbetreibers.
+
+SolarChronicle steht in keiner Verbindung zur RCT Power GmbH. „RCT Power“ ist
+eine Marke ihres jeweiligen Inhabers und wird nur zur Beschreibung der
+unterstützten Geräte genannt.
+
+Verwendete Software
+-------------------
+SolarChronicle nutzt Microsoft .NET (MIT-Lizenz) und SQLite (gemeinfrei).
+Der Installer wurde mit Inno Setup erstellt (Copyright Jordan Russell und
+Martijn Laan).

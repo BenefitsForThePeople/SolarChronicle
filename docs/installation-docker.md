@@ -1,0 +1,153 @@
+# Installation mit Docker
+
+Docker ist ideal, wenn SolarChronicle dauerhaft auf einem Rechner laufen soll, der ohnehin immer an ist: ein kleiner Server, ein Raspberry Pi, ein Linux-PC oder eine NAS. Für die **Synology** gibt es eine eigene, bebilderte Schritt-für-Schritt-Anleitung: [Installation auf einer Synology](installation-synology.md).
+
+Keine Angst vor Docker: Du brauchst nur **eine Datei** (`compose.yaml`) und **zwei Befehle**.
+
+## Was ist Docker – in einem Satz
+
+Docker startet Programme in einem abgeschlossenen „Container“, der alles mitbringt, was das Programm braucht. Du installierst also kein .NET und nichts anderes – nur Docker selbst.
+
+## Was du brauchst
+
+- Einen Rechner mit 64-Bit-System, der im selben Heimnetz wie der Wechselrichter ist
+  - Intel/AMD (**amd64**) oder ARM (**arm64**, z. B. Raspberry Pi 4/5 mit 64-Bit-System)
+- Etwa 200 MB Speicher für das Programm, dazu rund 50 MB Daten pro Jahr
+- Die **IP-Adresse des Wechselrichters** (siehe [Handbuch](handbuch.md#die-adresse-des-wechselrichters))
+
+## 1. Docker installieren
+
+### Linux (Ubuntu, Debian, Raspberry Pi OS)
+
+Im Terminal:
+
+```bash
+curl -fsSL https://get.docker.com | sudo sh
+sudo usermod -aG docker $USER
+```
+
+Danach einmal ab- und wieder anmelden (oder neu starten), damit du Docker ohne `sudo` nutzen kannst. Testen:
+
+```bash
+docker --version
+docker compose version
+```
+
+Beide Befehle sollten eine Versionsnummer zeigen.
+
+### Windows oder Mac
+
+Installiere **Docker Desktop** von [docker.com](https://www.docker.com/products/docker-desktop/) und starte es einmal. Unter Windows wird dabei WSL 2 eingerichtet; ein Neustart kann nötig sein.
+
+> Unter Windows ist der [Windows-Installer](installation-windows.md) meist die einfachere Wahl. Docker Desktop lohnt sich, wenn du ohnehin damit arbeitest.
+
+> Docker Desktop ist für private Nutzung kostenlos. Für größere Firmen verlangt Docker eine Lizenz – das betrifft dich als Privatperson nicht.
+
+## 2. Ordner und compose.yaml anlegen
+
+Lege einen Ordner für SolarChronicle an, z. B. `~/solarchronicle`, und darin die Datei **`compose.yaml`**:
+
+```bash
+mkdir -p ~/solarchronicle && cd ~/solarchronicle
+nano compose.yaml
+```
+
+Inhalt (zum Kopieren; dieselbe Datei liegt auch im Repository als [compose.yaml](../compose.yaml)):
+
+```yaml
+services:
+  solarchronicle:
+    image: ghcr.io/benefitsforthepeople/solarchronicle:latest
+    container_name: solarchronicle
+    restart: unless-stopped
+    ports:
+      - "5007:5007"
+    volumes:
+      - ./data:/data
+    environment:
+      - TZ=Europe/Berlin
+    user: "0:0"
+```
+
+Speichern mit `Strg+O`, Eingabetaste, Beenden mit `Strg+X`.
+
+Was die Zeilen bedeuten:
+
+| Zeile | Bedeutung |
+|---|---|
+| `image` | Welches Programm geladen wird. `latest` = immer die neueste Version. |
+| `restart: unless-stopped` | Startet automatisch mit dem Rechner und nach Abstürzen neu. |
+| `ports: "5007:5007"` | Unter diesem Port ist SolarChronicle erreichbar. Wenn 5007 belegt ist, nur die **linke** Zahl ändern, z. B. `"5080:5007"`. |
+| `volumes: ./data:/data` | Datenbank und Einstellungen landen im Ordner `data` neben der compose.yaml. **Das ist alles, was du sichern musst.** |
+| `TZ=Europe/Berlin` | Zeitzone deiner Anlage. Wichtig für richtige Uhrzeiten. |
+| `user: "0:0"` | Damit SolarChronicle in den Ordner `data` schreiben darf. |
+
+## 3. Starten
+
+```bash
+docker compose up -d
+```
+
+Beim ersten Mal lädt Docker das Programm herunter (rund 80 MB). `-d` heißt: im Hintergrund laufen lassen.
+
+Öffne danach im Browser **`http://<Adresse-des-Rechners>:5007`**, z. B. `http://192.168.178.30:5007`. Auf dem Rechner selbst geht auch `http://localhost:5007`.
+
+## 4. Einrichten
+
+Links auf **Einstellungen**:
+
+1. IP-Adresse des Wechselrichters eintragen → **Verbindung prüfen**.
+2. Festlegen, wann die Verläufe abgerufen werden. Für einen Server, der immer läuft, ist **Automatisch** sinnvoll – dann sichert SolarChronicle die Daten lückenlos.
+3. **Speichern**.
+
+Mehr zur Bedienung im [Handbuch](handbuch.md).
+
+## Alltag
+
+| Was | Befehl (im Ordner der compose.yaml) |
+|---|---|
+| Läuft es? | `docker compose ps` |
+| Meldungen ansehen | `docker compose logs -f` (beenden mit `Strg+C`) |
+| Anhalten | `docker compose stop` |
+| Wieder starten | `docker compose start` |
+| **Aktualisieren** | `docker compose pull && docker compose up -d` |
+| Entfernen (Daten bleiben) | `docker compose down` |
+
+### Sichern
+
+Der Ordner `data` enthält alles. Am sichersten kurz anhalten, kopieren, weiterlaufen lassen:
+
+```bash
+docker compose stop
+cp -a data "data-sicherung-$(date +%F)"
+docker compose start
+```
+
+### Bestimmte Version statt „latest“
+
+Wer Updates lieber selbst steuert, schreibt statt `latest` eine Versionsnummer, z. B. `ghcr.io/benefitsforthepeople/solarchronicle:0.1.0`.
+
+## Ohne Internetzugang installieren
+
+Jede Version gibt es unter [Releases](../../../releases/latest) auch als Datei `solarchronicle-<Version>-amd64.tar` bzw. `-arm64.tar`. So lädst du sie:
+
+```bash
+docker load -i solarchronicle-0.1.0-amd64.tar
+```
+
+Danach in der compose.yaml `image: solarchronicle:0.1.0` eintragen und `docker compose up -d` ausführen.
+
+## Probleme lösen
+
+**Seite lädt nicht**
+- `docker compose ps` – steht dort „Up“? Wenn nicht: `docker compose logs` zeigt den Grund.
+- Läuft auf dem Rechner eine Firewall (z. B. `ufw`)? Port freigeben: `sudo ufw allow 5007/tcp`.
+
+**„permission denied“ beim Ordner data**
+- Die Zeile `user: "0:0"` fehlt oder wurde geändert.
+
+**Falsche Uhrzeiten**
+- `TZ=Europe/Berlin` prüfen. Danach `docker compose up -d`.
+
+**„no matching manifest for linux/arm/v7“**
+- Dein System ist 32 Bit. SolarChronicle braucht ein 64-Bit-System (beim Raspberry Pi: Raspberry Pi OS 64-bit).
