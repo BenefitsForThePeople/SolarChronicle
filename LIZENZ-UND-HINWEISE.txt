@@ -26,7 +26,8 @@ Nicht erlaubt ist, mit SolarChronicle Geld zu verdienen:
 Auch das Verändern oder Zurückentwickeln des Programms ist nicht erlaubt,
 soweit das Gesetz es nicht ausdrücklich gestattet.
 
-Wer SolarChronicle anders nutzen möchte, kann über GitHub anfragen.
+Wer SolarChronicle anders nutzen möchte, kann über GitHub oder per E-Mail
+an SolarChronicle@habmalnefrage.de anfragen.
 Alle Rechte bleiben beim Urheber.
 
 Warum Windows vor dieser Datei warnt
