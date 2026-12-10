@@ -44,7 +44,7 @@ Handy oder Tablet müssen im **selben WLAN** sein wie der Rechner, auf dem Solar
 - **Synology:** dieselbe Adresse, mit der du dich bei der NAS anmeldest (ohne `:5000`).
 - **FRITZ!Box:** *Heimnetz → Netzwerk* zeigt alle Geräte mit ihren Adressen. Tipp: Dort beim Rechner „Diesem Netzwerkgerät immer die gleiche IPv4-Adresse zuweisen“ anhaken, dann ändert sich die Adresse nie.
 
-**2. Im Browser des Handys öffnen:** `http://192.168.178.21:5007` (mit deiner Adresse). Am besten gleich als Lesezeichen speichern oder über „Zum Startbildschirm hinzufügen“ wie eine App ablegen.
+**2. Im Browser des Handys öffnen:** `http://192.168.178.21:5007` (mit deiner Adresse). Am besten gleich als Lesezeichen speichern oder wie eine App auf den Startbildschirm legen: in Chrome über das Menü ⋮ → **Zum Startbildschirm hinzufügen**, auf dem iPhone in Safari über Teilen → **Zum Home-Bildschirm**. Das Symbol (weißes „S“ mit Sonne auf dunkelblauem Grund) und der Name „SolarChronicle“ kommen dabei von selbst mit.
 
 **3. Klappt es nicht? Dann blockiert meist die Windows-Firewall.**
 
