@@ -4,6 +4,8 @@
 
 > **Von privat für privat.** SolarChronicle ist ein privates Hobbyprojekt, kostenlos und ohne Gewährleistung – für jeden, der seine eigene Anlage im Blick behalten will, auch auf dem Betriebsdach. Nicht erlaubt ist, damit Geld zu verdienen (verkaufen, vermieten, für Kunden einsetzen). Es steht keine Firma dahinter. Die Dateien sind **nicht digital signiert** – Windows warnt deshalb vor einem „unbekannten Herausgeber“. Wie du selbst prüfst, dass eine Datei echt und virenfrei ist, steht unten unter [Ist die Datei sicher?](#ist-die-datei-sicher).
 
+> 💬 **Fragen, Probleme oder Wünsche?** Schreib uns über **[Issues](../../issues/new/choose)** – dort erreichst du die Entwickler direkt, jede Meldung kommt bei uns an. Wie das geht, steht unter [Fragen und Hilfe](#fragen-und-hilfe).
+
 ## Zuerst: Was SolarChronicle **nicht** macht
 
 - **Nichts ins Internet.** SolarChronicle schickt keine Daten ins Netz – keine Cloud, keine Statistik, kein Tracking, keine Werbung. Die Verbindung, die das Programm aufbaut, ist die zu deinem Wechselrichter im Heimnetz.
@@ -67,9 +69,30 @@ Getestet mit einem **RCT-Power-Wechselrichter mit Akku** (zwei PV-Strings). Ande
 
 SolarChronicle steht in keiner Verbindung zur RCT Power GmbH. „RCT Power“ wird nur zur Beschreibung der unterstützten Geräte genannt.
 
-## Fragen und Fehler
+## Fragen und Hilfe
 
-Fehler und Wünsche gerne über **[Issues](../../issues)** melden. Da es ein Hobbyprojekt ist, kann eine Antwort dauern – Anspruch auf Support besteht nicht.
+Alle Fragen, Probleme und Wünsche laufen über die **[Issues](../../issues)** dieser Seite. Jede neue Meldung kommt direkt bei den Entwicklern an, und die Antwort bekommst du dort – auf Wunsch auch per E-Mail.
+
+**So geht's:**
+
+1. Bei GitHub anmelden. Ein Konto ist kostenlos und schnell angelegt ([github.com/signup](https://github.com/signup)).
+2. **[Neue Meldung schreiben](../../issues/new/choose)** und auswählen: *Fehler melden*, *Frage* oder *Idee oder Wunsch*.
+3. Die Felder ausfüllen und **Create** klicken.
+
+**Bei einem Fehler** brauchen die Entwickler vier Dinge – die Vorlage fragt sie ab:
+
+- **Wo** ist er aufgetreten? (z. B. Seite Historie, Ansicht Monat)
+- **Was** ist passiert? (Fehlermeldung wörtlich, am besten mit Bildschirmfoto)
+- **Wie** lässt er sich nachstellen? (was du nacheinander gemacht hast)
+- **Was** hättest du erwartet?
+
+Dazu die Version (Einstellungen → Version und Updates) und wie SolarChronicle bei dir läuft (Windows, Docker, Synology). „Da geht was nicht“ hilft leider niemandem weiter.
+
+Vorher lohnt ein Blick in die [vorhandenen Meldungen](../../issues?q=is%3Aissue) und die [häufigen Fragen im Handbuch](docs/handbuch.md#8-häufige-fragen) – vielleicht ist deine Frage schon beantwortet.
+
+> **Bitte keine privaten Daten** in eine Meldung schreiben (Name, Adresse, Telefonnummer, Passwörter). Meldungen sind für alle sichtbar. Die Adresse deines Wechselrichters im Heimnetz (z. B. `192.168.178.20`) ist dagegen unbedenklich.
+
+Da es ein Hobbyprojekt ist, kann eine Antwort ein paar Tage dauern – ein Anspruch auf Support besteht nicht.
 
 ## Lizenz und Hinweise
 

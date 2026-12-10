@@ -1,0 +1,22 @@
+name: Idee oder Wunsch
+description: Ein Vorschlag, was SolarChronicle besser machen könnte
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Schön, dass du Ideen hast! SolarChronicle ist ein Hobbyprojekt – nicht jeder Wunsch lässt sich umsetzen, aber jeder wird gelesen.
+
+        **Bitte keine privaten Daten eintragen** – Meldungen sind für alle sichtbar.
+  - type: textarea
+    id: wunsch
+    attributes:
+      label: Was wünschst du dir?
+      placeholder: "Beispiel: Eine Übersicht, wie viel Strom pro Jahr eingespeist wurde."
+    validations:
+      required: true
+  - type: textarea
+    id: warum
+    attributes:
+      label: Wofür würdest du es nutzen?
+      description: Hilft uns zu verstehen, was dahintersteckt.

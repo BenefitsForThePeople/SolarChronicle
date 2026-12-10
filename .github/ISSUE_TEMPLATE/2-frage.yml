@@ -1,0 +1,27 @@
+name: Frage
+description: Du kommst nicht weiter oder möchtest etwas wissen
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Viele Fragen beantwortet schon das [Handbuch](https://github.com/BenefitsForThePeople/SolarChronicle/blob/main/docs/handbuch.md#8-h%C3%A4ufige-fragen). Wenn nicht: einfach fragen!
+
+        Funktioniert etwas nicht? Dann bitte **Fehler melden** wählen – dort fragen wir gleich alles ab, was wir zum Helfen brauchen.
+
+        **Bitte keine privaten Daten eintragen** – Meldungen sind für alle sichtbar.
+  - type: textarea
+    id: frage
+    attributes:
+      label: Deine Frage
+    validations:
+      required: true
+  - type: dropdown
+    id: installation
+    attributes:
+      label: Wie läuft SolarChronicle bei dir?
+      options:
+        - Noch gar nicht (Frage vor der Installation)
+        - Windows
+        - Docker
+        - Synology

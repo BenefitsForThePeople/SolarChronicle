@@ -1,0 +1,99 @@
+name: Fehler melden
+description: Etwas funktioniert nicht so, wie es soll
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke, dass du dich meldest! Damit wir den Fehler finden können, brauchen wir vier Dinge: **Wo** ist er aufgetreten, **was** ist passiert, **wie** lässt er sich nachstellen, und **was** hättest du erwartet.
+
+        Eine Meldung wie „Da geht was nicht“ können wir leider nicht bearbeiten – „Auf der Seite Historie, Ansicht Monat, bleiben die Balken leer, seit ich auf 0.1.1 aktualisiert habe“ dagegen sehr gut.
+
+        **Bitte keine privaten Daten eintragen** (Name, Adresse, Telefonnummer, Passwörter) – Meldungen sind für alle sichtbar. Die Adresse deines Wechselrichters im Heimnetz (z. B. `192.168.178.20`) ist unbedenklich.
+  - type: dropdown
+    id: wo
+    attributes:
+      label: Wo ist der Fehler aufgetreten?
+      options:
+        - Bei der Installation
+        - Dashboard
+        - Historie
+        - Gespeicherte Daten / Export
+        - Einstellungen
+        - Abruf der Verläufe aus der Anlage
+        - Woanders (bitte unten beschreiben)
+    validations:
+      required: true
+  - type: textarea
+    id: was
+    attributes:
+      label: Was ist passiert?
+      description: Beschreibe kurz, was du siehst. Fehlermeldungen bitte wörtlich abschreiben.
+      placeholder: "Beispiel: Im Dashboard steht „Wechselrichter nicht erreichbar“, die Werte bleiben bei „–“."
+    validations:
+      required: true
+  - type: textarea
+    id: schritte
+    attributes:
+      label: Wie lässt sich der Fehler nachstellen?
+      description: Was hast du nacheinander gemacht, bis der Fehler auftrat?
+      placeholder: |
+        1. Einstellungen geöffnet
+        2. Adresse 192.168.178.20 eingetragen
+        3. Auf „Verbindung prüfen“ geklickt
+    validations:
+      required: true
+  - type: textarea
+    id: erwartet
+    attributes:
+      label: Was hättest du erwartet?
+      placeholder: "Beispiel: „Verbunden: PV … W, Akku … %“"
+    validations:
+      required: true
+  - type: dropdown
+    id: haeufigkeit
+    attributes:
+      label: Wie oft passiert das?
+      options:
+        - Jedes Mal
+        - Manchmal
+        - Nur einmal
+    validations:
+      required: true
+  - type: dropdown
+    id: installation
+    attributes:
+      label: Wie läuft SolarChronicle bei dir?
+      options:
+        - Windows – als Programm
+        - Windows – als Dienst
+        - Docker
+        - Synology
+        - Weiß ich nicht
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Steht in SolarChronicle unter Einstellungen → Version und Updates.
+      placeholder: "z. B. 0.1.1"
+    validations:
+      required: true
+  - type: input
+    id: geraet
+    attributes:
+      label: Gerät und Browser (bei Anzeigefehlern)
+      placeholder: "z. B. Handy mit Android, Chrome – oder PC mit Windows 11, Edge"
+  - type: textarea
+    id: meldungen
+    attributes:
+      label: Protokoll und Bildschirmfotos (wenn möglich)
+      description: "Ein Bildschirmfoto hilft oft am meisten – einfach hier hineinziehen. Protokoll: Windows-Programm = das schwarze Fenster; Docker = `docker compose logs`; Synology = Container Manager → Container → Protokoll."
+  - type: checkboxes
+    id: privat
+    attributes:
+      label: Datenschutz
+      options:
+        - label: Ich habe keine privaten Daten (Name, Adresse, Passwörter) eingetragen.
+          required: true
