@@ -37,6 +37,7 @@ SolarChronicle fragt die Werte direkt beim Wechselrichter ab und speichert sie i
 | Du hast … | Dann nimm … | Anleitung |
 |---|---|---|
 | einen Windows-PC – **die einfachste Wahl** | den Windows-Installer `SolarChronicle-Setup-<Version>.exe` | [Installation unter Windows](docs/installation-windows.md) |
+| einen **Mac** (Apple-Chip oder Intel) | Docker Desktop (kostenlos) und das Docker-Image – drei Zeilen im Terminal | [Installation mit Docker – Abschnitt Mac](docs/installation-docker.md#mac) |
 | eine Synology-NAS, die ohnehin rund um die Uhr läuft | das Docker-Image, eingerichtet per Mausklick im Container Manager | [Installation auf einer Synology](docs/installation-synology.md) |
 | einen Raspberry Pi, Linux-Rechner oder Docker Desktop | das Docker-Image `ghcr.io/benefitsforthepeople/solarchronicle` | [Installation mit Docker](docs/installation-docker.md) |
 

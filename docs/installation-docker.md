@@ -15,7 +15,7 @@ Docker startet Programme in einem abgeschlossenen „Container“, der alles mit
 ## Was du brauchst
 
 - Einen Rechner mit 64-Bit-System, der im selben Heimnetz wie der Wechselrichter ist
-  - Intel/AMD (**amd64**) oder ARM (**arm64**, z. B. Raspberry Pi 4/5 mit 64-Bit-System)
+  - Intel/AMD (**amd64**) oder ARM (**arm64**, z. B. Raspberry Pi 4/5 mit 64-Bit-System – das gilt auch für jeden Mac: Apple-Chip = arm64, Intel = amd64)
 - Etwa 200 MB Speicher für das Programm, dazu rund 50 MB Daten pro Jahr
 - Die **IP-Adresse des Wechselrichters** (siehe [Handbuch](handbuch.md#die-adresse-des-wechselrichters))
 
@@ -77,7 +77,29 @@ Damit Handy und Tablet SolarChronicle erreichen, braucht es eventuell noch eine 
 
 ### Mac
 
-Installiere **Docker Desktop** von [docker.com](https://www.docker.com/products/docker-desktop/) und starte es einmal.
+SolarChronicle läuft auf jedem Mac mit **Docker Desktop** – auf neueren Macs mit Apple-Chip (M1, M2, M3, M4 …) genauso wie auf älteren Intel-Macs. Docker wählt automatisch die passende Fassung. Eine Mac-App aus dem App Store gibt es nicht und braucht es nicht.
+
+**1. Welcher Mac?** Apple-Menü  → **Über diesen Mac**. Steht dort „Chip: Apple M…“, ist es ein Mac mit Apple-Chip; steht dort „Prozessor: … Intel …“, ein Intel-Mac.
+
+**2. Docker Desktop installieren:** Auf [docker.com](https://www.docker.com/products/docker-desktop/) **Download for Mac** wählen – „Apple Silicon“ bzw. „Apple Chip“ oder „Intel Chip“, je nach Schritt 1. Die heruntergeladene Datei `Docker.dmg` öffnen und das Docker-Symbol in den Ordner **Programme** ziehen.
+
+**3. Docker Desktop starten** (Programme → Docker), die Rückfrage zum Öffnen und die Lizenzbedingungen bestätigen. Eine Anmeldung bei Docker ist nicht nötig – einfach überspringen. Warten, bis unten links **„Engine running“** steht.
+
+> Damit SolarChronicle nach einem Neustart des Macs von selbst wieder läuft: in Docker Desktop **Einstellungen (Zahnrad) → General → „Start Docker Desktop when you sign in to your computer“** anhaken. SolarChronicle startet dann automatisch mit.
+
+**4. SolarChronicle einrichten:** Das Programm **Terminal** öffnen (Programme → Dienstprogramme → Terminal, oder `⌘ + Leertaste` und „Terminal“ eingeben). Diese drei Zeilen nacheinander hineinkopieren und jeweils mit der Eingabetaste bestätigen:
+
+```bash
+mkdir -p ~/solarchronicle && cd ~/solarchronicle
+curl -fsSLo compose.yaml https://raw.githubusercontent.com/BenefitsForThePeople/SolarChronicle/main/compose.yaml
+docker compose up -d
+```
+
+Die erste Zeile legt in deinem Benutzerordner den Ordner `solarchronicle` an, die zweite lädt die fertige Datei `compose.yaml` hinein (dieselbe wie in Schritt 2 unten), die dritte startet SolarChronicle. Beim ersten Mal lädt Docker das Programm herunter, das dauert ein, zwei Minuten.
+
+**5. Öffnen:** im Browser **`http://localhost:5007`** – weiter mit [4. Einrichten](#4-einrichten). Vom Handy im selben WLAN geht es mit `http://<Adresse-des-Macs>:5007`; die Adresse steht unter *Systemeinstellungen → WLAN → Details*. Fragt der Mac, ob Docker eingehende Verbindungen annehmen darf, mit **Erlauben** antworten.
+
+Deine Daten liegen danach im Ordner **`solarchronicle/data`** in deinem Benutzerordner (im Finder: *Gehe zu → Benutzerordner*). Schritt 2 und 3 unten kannst du überspringen, die Abschnitte „Alltag“ und „Aktualisieren“ gelten auch für den Mac – immer im Terminal im Ordner `solarchronicle` (`cd ~/solarchronicle`).
 
 ## 2. Ordner und compose.yaml anlegen
 
