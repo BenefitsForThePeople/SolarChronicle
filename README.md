@@ -6,8 +6,9 @@
 
 <table>
 <tr>
-<td width="40%"><img src="docs/bilder/handy.png" alt="SolarChronicle auf dem Handy"></td>
-<td><img src="docs/bilder/historie.png" alt="Historie: Erzeugung, Verbrauch und Netz im Monatsverlauf"><br><br><img src="docs/bilder/dashboard-dunkel.png" alt="Dashboard in der dunklen Ansicht"></td>
+<td width="33%" valign="top"><img src="docs/bilder/handy.png" alt="SolarChronicle auf dem Handy"></td>
+<td width="33%" valign="top"><img src="docs/bilder/historie.png" alt="Historie: Erzeugung, Verbrauch und Netz im Monatsverlauf"></td>
+<td width="33%" valign="top"><img src="docs/bilder/dashboard-dunkel.png" alt="Dashboard in der dunklen Ansicht"></td>
 </tr>
 </table>
 
