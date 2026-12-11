@@ -1,6 +1,17 @@
- – für ältere Modelle mit dem Paket „Docker“ gibt es einen [eigenen Weg zum Ausprobieren](docs/installation-synology.md#ältere-synology-mit-dem-paket-docker)# SolarChronicle
+# SolarChronicle
 
 **Die Chronik deiner Solaranlage** – Live-Werte, Verläufe und Auswertungen für Wechselrichter von **RCT Power**, ganz ohne Cloud. Alles bleibt bei dir im Heimnetz.
+
+![SolarChronicle – Dashboard mit Energiefluss, Kennzahlen und Tageskurve](docs/bilder/dashboard-hell.png)
+
+<table>
+<tr>
+<td width="40%"><img src="docs/bilder/handy.png" alt="SolarChronicle auf dem Handy"></td>
+<td><img src="docs/bilder/historie.png" alt="Historie: Erzeugung, Verbrauch und Netz im Monatsverlauf"><br><br><img src="docs/bilder/dashboard-dunkel.png" alt="Dashboard in der dunklen Ansicht"></td>
+</tr>
+</table>
+
+<sub>Beispielbilder mit erfundenen Werten – auf dem Handy, im Monatsverlauf und in der dunklen Ansicht.</sub>
 
 > **Von privat für privat.** SolarChronicle ist ein privates Hobbyprojekt, kostenlos und ohne Gewährleistung – für jeden, der seine eigene Anlage im Blick behalten will, auch auf dem Betriebsdach. Nicht erlaubt ist, damit Geld zu verdienen (verkaufen, vermieten, für Kunden einsetzen). Es steht keine Firma dahinter. Die Dateien sind **nicht digital signiert** – Windows warnt deshalb vor einem „unbekannten Herausgeber“. Wie du selbst prüfst, dass eine Datei echt und virenfrei ist, steht unten unter [Ist die Datei sicher?](#ist-die-datei-sicher).
 
@@ -38,7 +49,7 @@ SolarChronicle fragt die Werte direkt beim Wechselrichter ab und speichert sie i
 |---|---|---|
 | einen Windows-PC – **die einfachste Wahl** | den Windows-Installer `SolarChronicle-Setup-<Version>.exe` | [Installation unter Windows](docs/installation-windows.md) |
 | einen **Mac** (Apple-Chip oder Intel) | Docker Desktop (kostenlos) und das Docker-Image – drei Zeilen im Terminal | [Installation mit Docker – Abschnitt Mac](docs/installation-docker.md#mac) |
-| eine Synology-NAS, die ohnehin rund um die Uhr läuft | das Docker-Image, eingerichtet per Mausklick im Container Manager | [Installation auf einer Synology](docs/installation-synology.md) |
+| eine Synology-NAS, die ohnehin rund um die Uhr läuft | das Docker-Image, eingerichtet per Mausklick im Container Manager | [Installation auf einer Synology](docs/installation-synology.md) – für ältere Modelle mit dem Paket „Docker“ gibt es einen [eigenen Weg zum Ausprobieren](docs/installation-synology.md#ältere-synology-mit-dem-paket-docker) |
 | einen Raspberry Pi, Linux-Rechner oder Docker Desktop | das Docker-Image `ghcr.io/benefitsforthepeople/solarchronicle` | [Installation mit Docker](docs/installation-docker.md) |
 
 Die Windows-Datei und alle Anleitungen als PDF zum Ausdrucken findest du unter **[Releases](../../releases/latest)** (bei GitHub rechts auf der Seite). Für Docker und Synology musst du nichts herunterladen – das erledigt die Anleitung.
