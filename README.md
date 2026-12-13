@@ -14,9 +14,22 @@
 
 <sub>Beispielbilder mit erfundenen Werten – auf dem Handy, im Monatsverlauf und in der dunklen Ansicht.</sub>
 
+### Neu in 0.2.0: Anlagenzustand
+
+Gerade jetzt, wo der Hersteller-Service fehlt: SolarChronicle liest auf Knopfdruck den Fehlerspeicher und die Akkuwerte aus dem Wechselrichter – Ladestand, Gesundheit, Ladezyklen und je Akkumodul die niedrigste und höchste Zellspannung und -temperatur. Auffällige Zellen werden markiert. Es wird nur gelesen; SolarChronicle setzt nichts zurück.
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/bilder/anlagenzustand.png" alt="Anlagenzustand: keine Fehler, Akku und Akkumodule"></td>
+<td width="50%" valign="top"><img src="docs/bilder/anlagenzustand-fehler.png" alt="Anlagenzustand mit gemeldetem Akkufehler und markierter Zelle"></td>
+</tr>
+</table>
+
+<sub>Beispielbilder mit erfundenen Werten – links alles in Ordnung, rechts ein gemeldeter Akkufehler mit auffälliger Zellspannung.</sub>
+
 > **Von privat für privat.** SolarChronicle ist ein privates Hobbyprojekt, kostenlos und ohne Gewährleistung – für jeden, der seine eigene Anlage im Blick behalten will, auch auf dem Betriebsdach. Nicht erlaubt ist, damit Geld zu verdienen (verkaufen, vermieten, für Kunden einsetzen). Es steht keine Firma dahinter. Die Dateien sind **nicht digital signiert** – Windows warnt deshalb vor einem „unbekannten Herausgeber“. Wie du selbst prüfst, dass eine Datei echt und virenfrei ist, steht unten unter [Ist die Datei sicher?](#ist-die-datei-sicher).
 
-> 💬 **Fragen, Probleme oder Wünsche?** Schreib uns über **[Issues](../../issues/new/choose)** – dort erreichst du die Entwickler direkt, jede Meldung kommt bei uns an. Ohne GitHub-Konto geht es auch **[per E-Mail](mailto:SolarChronicle@habmalnefrage.de?subject=SolarChronicle%200.1.1%3A%20&body=Bitte%20keine%20Passw%C3%B6rter%20oder%20andere%20privaten%20Daten%20hineinschreiben.%0A%0AWo%20ist%20der%20Fehler%20aufgetreten%3F%20%28z.%20B.%20Installation%2C%20Dashboard%2C%20Historie%2C%20Einstellungen%29%0A%0A%0AWas%20ist%20passiert%3F%20%28Fehlermeldung%20bitte%20w%C3%B6rtlich%2C%20gern%20mit%20Bildschirmfoto%20im%20Anhang%29%0A%0A%0AWie%20l%C3%A4sst%20sich%20der%20Fehler%20nachstellen%3F%20%28was%20hast%20du%20nacheinander%20gemacht%3F%29%0A1.%0A2.%0A3.%0A%0AWas%20h%C3%A4ttest%20du%20erwartet%3F%0A%0A%0AWie%20oft%20passiert%20das%3F%20%28jedes%20Mal%20%2F%20manchmal%20%2F%20einmal%29%0A%0AWie%20l%C3%A4uft%20SolarChronicle%20bei%20dir%3F%20%28Windows%20%2F%20Docker%20%2F%20Synology%29%0A%0AVersion%3A%200.1.1)**. Wie das geht, steht unter [Fragen und Hilfe](#fragen-und-hilfe).
+> 💬 **Fragen, Probleme oder Wünsche?** Schreib uns über **[Issues](../../issues/new/choose)** – dort erreichst du die Entwickler direkt, jede Meldung kommt bei uns an. Ohne GitHub-Konto geht es auch **[per E-Mail](mailto:SolarChronicle@habmalnefrage.de?subject=SolarChronicle%200.2.0%3A%20&body=Bitte%20keine%20Passw%C3%B6rter%20oder%20andere%20privaten%20Daten%20hineinschreiben.%0A%0AWo%20ist%20der%20Fehler%20aufgetreten%3F%20%28z.%20B.%20Installation%2C%20Dashboard%2C%20Historie%2C%20Einstellungen%29%0A%0A%0AWas%20ist%20passiert%3F%20%28Fehlermeldung%20bitte%20w%C3%B6rtlich%2C%20gern%20mit%20Bildschirmfoto%20im%20Anhang%29%0A%0A%0AWie%20l%C3%A4sst%20sich%20der%20Fehler%20nachstellen%3F%20%28was%20hast%20du%20nacheinander%20gemacht%3F%29%0A1.%0A2.%0A3.%0A%0AWas%20h%C3%A4ttest%20du%20erwartet%3F%0A%0A%0AWie%20oft%20passiert%20das%3F%20%28jedes%20Mal%20%2F%20manchmal%20%2F%20einmal%29%0A%0AWie%20l%C3%A4uft%20SolarChronicle%20bei%20dir%3F%20%28Windows%20%2F%20Docker%20%2F%20Synology%29%0A%0AVersion%3A%200.2.0)**. Wie das geht, steht unter [Fragen und Hilfe](#fragen-und-hilfe).
 
 ## Zuerst: Was SolarChronicle **nicht** macht
 
@@ -40,6 +53,8 @@ SolarChronicle fragt die Werte direkt beim Wechselrichter ab und speichert sie i
 - **Historie** nach Tag, Monat, Jahr und gesamt, mit Autarkie und Eigenverbrauch
 - **Sichert die Verläufe** aus dem Wechselrichter, bevor er sie nach rund 90 Tagen überschreibt
 - **Export als CSV** für Excel
+- **Anlagenzustand:** Fehlerspeicher, Akku-Gesundheit (SOH), Ladezyklen, Zellspannungen und -temperaturen je Akkumodul – mit Bericht zum Speichern, z. B. für den Installateur. Nur gelesen, ohne Zurücksetzen
+- **Von unterwegs nachsehen** per VPN, ohne Portfreigabe: [Anleitung](docs/von-unterwegs.md)
 - **Nur lesend:** SolarChronicle ändert und löscht nichts in deiner Anlage
 
 ## Herunterladen
@@ -55,7 +70,7 @@ SolarChronicle fragt die Werte direkt beim Wechselrichter ab und speichert sie i
 
 Die Windows-Datei und alle Anleitungen als PDF zum Ausdrucken findest du unter **[Releases](../../releases/latest)** (bei GitHub rechts auf der Seite). Für Docker und Synology musst du nichts herunterladen – das erledigt die Anleitung.
 
-Nach der Installation geht es im **[Handbuch](docs/handbuch.md)** weiter: Einrichten, Bedienung, Zugriff vom Handy, Sichern und Umziehen.
+Nach der Installation geht es im **[Handbuch](docs/handbuch.md)** weiter: Einrichten, Bedienung, Zugriff vom Handy, Sichern und Umziehen. Unterwegs nachsehen, ohne Portfreigabe: [Von unterwegs nachsehen](docs/von-unterwegs.md).
 
 > **Zurück zu dieser Seite** kommst du bei GitHub immer über den Namen **SolarChronicle** oben links oder diesen Link: [github.com/BenefitsForThePeople/SolarChronicle](https://github.com/BenefitsForThePeople/SolarChronicle)
 
@@ -101,13 +116,13 @@ Alle Fragen, Probleme und Wünsche laufen über die **[Issues](../../issues)** d
 
 Dazu die Version (Einstellungen → Version und Updates) und wie SolarChronicle bei dir läuft (Windows, Docker, Synology). „Da geht was nicht“ hilft leider niemandem weiter.
 
-Vorher lohnt ein Blick in die [vorhandenen Meldungen](../../issues?q=is%3Aissue) und die [häufigen Fragen im Handbuch](docs/handbuch.md#8-häufige-fragen) – vielleicht ist deine Frage schon beantwortet.
+Vorher lohnt ein Blick in die [vorhandenen Meldungen](../../issues?q=is%3Aissue) und die [häufigen Fragen im Handbuch](docs/handbuch.md#9-häufige-fragen) – vielleicht ist deine Frage schon beantwortet.
 
 > **Bitte keine privaten Daten** in eine Meldung schreiben (Name, Adresse, Telefonnummer, Passwörter). Meldungen sind für alle sichtbar. Die Adresse deines Wechselrichters im Heimnetz (z. B. `192.168.178.20`) ist dagegen unbedenklich.
 
 ### Ohne GitHub-Konto: per E-Mail
 
-Du möchtest dir kein GitHub-Konto anlegen? Dann schreib an **SolarChronicle@habmalnefrage.de** – am einfachsten über **[diesen Link](mailto:SolarChronicle@habmalnefrage.de?subject=SolarChronicle%200.1.1%3A%20&body=Bitte%20keine%20Passw%C3%B6rter%20oder%20andere%20privaten%20Daten%20hineinschreiben.%0A%0AWo%20ist%20der%20Fehler%20aufgetreten%3F%20%28z.%20B.%20Installation%2C%20Dashboard%2C%20Historie%2C%20Einstellungen%29%0A%0A%0AWas%20ist%20passiert%3F%20%28Fehlermeldung%20bitte%20w%C3%B6rtlich%2C%20gern%20mit%20Bildschirmfoto%20im%20Anhang%29%0A%0A%0AWie%20l%C3%A4sst%20sich%20der%20Fehler%20nachstellen%3F%20%28was%20hast%20du%20nacheinander%20gemacht%3F%29%0A1.%0A2.%0A3.%0A%0AWas%20h%C3%A4ttest%20du%20erwartet%3F%0A%0A%0AWie%20oft%20passiert%20das%3F%20%28jedes%20Mal%20%2F%20manchmal%20%2F%20einmal%29%0A%0AWie%20l%C3%A4uft%20SolarChronicle%20bei%20dir%3F%20%28Windows%20%2F%20Docker%20%2F%20Synology%29%0A%0AVersion%3A%200.1.1)**, dann ist die Vorlage mit den Fragen oben schon in der E-Mail ausgefüllt. In SolarChronicle findest du denselben Link unter *Einstellungen → Version und Updates*.
+Du möchtest dir kein GitHub-Konto anlegen? Dann schreib an **SolarChronicle@habmalnefrage.de** – am einfachsten über **[diesen Link](mailto:SolarChronicle@habmalnefrage.de?subject=SolarChronicle%200.2.0%3A%20&body=Bitte%20keine%20Passw%C3%B6rter%20oder%20andere%20privaten%20Daten%20hineinschreiben.%0A%0AWo%20ist%20der%20Fehler%20aufgetreten%3F%20%28z.%20B.%20Installation%2C%20Dashboard%2C%20Historie%2C%20Einstellungen%29%0A%0A%0AWas%20ist%20passiert%3F%20%28Fehlermeldung%20bitte%20w%C3%B6rtlich%2C%20gern%20mit%20Bildschirmfoto%20im%20Anhang%29%0A%0A%0AWie%20l%C3%A4sst%20sich%20der%20Fehler%20nachstellen%3F%20%28was%20hast%20du%20nacheinander%20gemacht%3F%29%0A1.%0A2.%0A3.%0A%0AWas%20h%C3%A4ttest%20du%20erwartet%3F%0A%0A%0AWie%20oft%20passiert%20das%3F%20%28jedes%20Mal%20%2F%20manchmal%20%2F%20einmal%29%0A%0AWie%20l%C3%A4uft%20SolarChronicle%20bei%20dir%3F%20%28Windows%20%2F%20Docker%20%2F%20Synology%29%0A%0AVersion%3A%200.2.0)**, dann ist die Vorlage mit den Fragen oben schon in der E-Mail ausgefüllt. In SolarChronicle findest du denselben Link unter *Einstellungen → Version und Updates*.
 
 Da es ein Hobbyprojekt ist, kann eine Antwort ein paar Tage dauern – ein Anspruch auf Support besteht nicht.
 

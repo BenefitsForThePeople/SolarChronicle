@@ -2,7 +2,7 @@
 
 Diese Anleitung zeigt Schritt für Schritt, wie SolarChronicle auf einer Synology-NAS im **Container Manager** (Docker) läuft. Du brauchst kein Terminal und keine Befehle – alles geht über die Oberfläche der NAS. Rechne mit etwa 15 Minuten.
 
-> 💬 **Fragen oder Probleme?** Die Entwickler erreichst du über die [Issues auf GitHub](https://github.com/BenefitsForThePeople/SolarChronicle/issues/new/choose) oder ohne GitHub-Konto per E-Mail an **SolarChronicle@habmalnefrage.de** ([vorausgefüllte Vorlage](mailto:SolarChronicle@habmalnefrage.de?subject=SolarChronicle%200.1.1%3A%20&body=Bitte%20keine%20Passw%C3%B6rter%20oder%20andere%20privaten%20Daten%20hineinschreiben.%0A%0AWo%20ist%20der%20Fehler%20aufgetreten%3F%20%28z.%20B.%20Installation%2C%20Dashboard%2C%20Historie%2C%20Einstellungen%29%0A%0A%0AWas%20ist%20passiert%3F%20%28Fehlermeldung%20bitte%20w%C3%B6rtlich%2C%20gern%20mit%20Bildschirmfoto%20im%20Anhang%29%0A%0A%0AWie%20l%C3%A4sst%20sich%20der%20Fehler%20nachstellen%3F%20%28was%20hast%20du%20nacheinander%20gemacht%3F%29%0A1.%0A2.%0A3.%0A%0AWas%20h%C3%A4ttest%20du%20erwartet%3F%0A%0A%0AWie%20oft%20passiert%20das%3F%20%28jedes%20Mal%20%2F%20manchmal%20%2F%20einmal%29%0A%0AWie%20l%C3%A4uft%20SolarChronicle%20bei%20dir%3F%20%28Windows%20%2F%20Docker%20%2F%20Synology%29%0A%0AVersion%3A%200.1.1)) – siehe [Wo bekomme ich Hilfe?](handbuch.md#wo-bekomme-ich-hilfe)
+> 💬 **Fragen oder Probleme?** Die Entwickler erreichst du über die [Issues auf GitHub](https://github.com/BenefitsForThePeople/SolarChronicle/issues/new/choose) oder ohne GitHub-Konto per E-Mail an **SolarChronicle@habmalnefrage.de** ([vorausgefüllte Vorlage](mailto:SolarChronicle@habmalnefrage.de?subject=SolarChronicle%200.2.0%3A%20&body=Bitte%20keine%20Passw%C3%B6rter%20oder%20andere%20privaten%20Daten%20hineinschreiben.%0A%0AWo%20ist%20der%20Fehler%20aufgetreten%3F%20%28z.%20B.%20Installation%2C%20Dashboard%2C%20Historie%2C%20Einstellungen%29%0A%0A%0AWas%20ist%20passiert%3F%20%28Fehlermeldung%20bitte%20w%C3%B6rtlich%2C%20gern%20mit%20Bildschirmfoto%20im%20Anhang%29%0A%0A%0AWie%20l%C3%A4sst%20sich%20der%20Fehler%20nachstellen%3F%20%28was%20hast%20du%20nacheinander%20gemacht%3F%29%0A1.%0A2.%0A3.%0A%0AWas%20h%C3%A4ttest%20du%20erwartet%3F%0A%0A%0AWie%20oft%20passiert%20das%3F%20%28jedes%20Mal%20%2F%20manchmal%20%2F%20einmal%29%0A%0AWie%20l%C3%A4uft%20SolarChronicle%20bei%20dir%3F%20%28Windows%20%2F%20Docker%20%2F%20Synology%29%0A%0AVersion%3A%200.2.0)) – siehe [Wo bekomme ich Hilfe?](handbuch.md#wo-bekomme-ich-hilfe)
 
 Die Bezeichnungen beziehen sich auf **DSM 7.2**. In anderen Versionen können Menüpunkte leicht anders heißen.
 
@@ -133,7 +133,7 @@ Danach kannst du die `.tar`-Datei in der File Station wieder löschen – Docker
 2. Containername: `solarchronicle` → **Erweiterte Einstellungen**:
    - Reiter **Erweiterte Einstellungen**: **Automatischen Neustart aktivieren** anhaken.
    - Reiter **Volume**: **Ordner hinzufügen** → `docker/solarchronicle/data` → Mount-Pfad: `/data`
-   - Reiter **Port-Einstellungen**: Der Assistent schlägt als lokalen Port „Automatisch“ vor. **Unbedingt auf `5007` ändern** (Container-Port `5007`, Typ TCP). Sonst vergibt Docker eine zufällige Nummer wie 49190, und unter Port 5007 kommt „Verbindung verweigert“.
+   - Reiter **Port-Einstellungen**: Der Assistent schlägt als lokalen Port „Automatisch“ vor. **Unbedingt einen festen Port eintragen – empfohlen `5007`** (Container-Port `5007`, Typ TCP). Sonst vergibt Docker eine zufällige Nummer wie 49190, und unter Port 5007 kommt „Verbindung verweigert“. Außerdem ändert sich die Nummer dann bei jedem Aktualisieren – gespeicherte Lesezeichen und Startbildschirm-Symbole auf Handy, Tablet und PC funktionieren danach nicht mehr.
    - Reiter **Umgebung**: Dort steht schon `TZ` mit `Europe/Berlin`. Wohnst du in einer anderen Zeitzone, den Wert hier ändern.
 3. **Übernehmen** → **Weiter** → **Fertig**.
 
@@ -147,6 +147,8 @@ Danach im Browser **`http://<IP-der-NAS>:5007`** öffnen und weiter wie unter [5
 2. **Container** → `solarchronicle` auswählen → **stoppen**.
 3. **Aktion → Zurücksetzen** wählen (nicht „Löschen“). Docker baut den Container dann mit allen bisherigen Einstellungen neu auf – diesmal mit der neuen Version.
 4. Container wieder **starten**.
+
+> **Andere Portnummer nach dem Zurücksetzen?** Dann steht der lokale Port noch auf „Automatisch“. Einmal fest einstellen: Container **stoppen** → **Bearbeiten** → Reiter **Port-Einstellungen** → beim Container-Port `5007` als lokalen Port `5007` eintragen → **Übernehmen** → **starten**. Ab dann bleibt die Adresse `http://<IP-der-NAS>:5007` immer gleich.
 
 Klappt das „Zurücksetzen“ bei deinem Gerät nicht, geht es auch von Hand: alten Container stoppen und löschen, dann wie in Schritt 4 einen neuen mit denselben Einstellungen anlegen. Tipp: Unter **Container → Einstellungen → Exportieren** kannst du die Einstellungen vorher sichern und später mit **Importieren** wiederherstellen.
 

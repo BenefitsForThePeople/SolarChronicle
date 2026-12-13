@@ -2,7 +2,7 @@
 
 SolarChronicle zeigt dir, was deine Solaranlage gerade tut und was sie geleistet hat – heute, im Monat, im Jahr und seit Beginn. Es liest die Werte direkt aus deinem RCT-Power-Wechselrichter im Heimnetz und speichert sie bei dir. Es braucht kein Internet und keine Cloud.
 
-> 💬 **Fragen oder Probleme?** Die Entwickler erreichst du über die [Issues auf GitHub](https://github.com/BenefitsForThePeople/SolarChronicle/issues/new/choose) oder ohne GitHub-Konto [per E-Mail](mailto:SolarChronicle@habmalnefrage.de?subject=SolarChronicle%200.1.1%3A%20&body=Bitte%20keine%20Passw%C3%B6rter%20oder%20andere%20privaten%20Daten%20hineinschreiben.%0A%0AWo%20ist%20der%20Fehler%20aufgetreten%3F%20%28z.%20B.%20Installation%2C%20Dashboard%2C%20Historie%2C%20Einstellungen%29%0A%0A%0AWas%20ist%20passiert%3F%20%28Fehlermeldung%20bitte%20w%C3%B6rtlich%2C%20gern%20mit%20Bildschirmfoto%20im%20Anhang%29%0A%0A%0AWie%20l%C3%A4sst%20sich%20der%20Fehler%20nachstellen%3F%20%28was%20hast%20du%20nacheinander%20gemacht%3F%29%0A1.%0A2.%0A3.%0A%0AWas%20h%C3%A4ttest%20du%20erwartet%3F%0A%0A%0AWie%20oft%20passiert%20das%3F%20%28jedes%20Mal%20%2F%20manchmal%20%2F%20einmal%29%0A%0AWie%20l%C3%A4uft%20SolarChronicle%20bei%20dir%3F%20%28Windows%20%2F%20Docker%20%2F%20Synology%29%0A%0AVersion%3A%200.1.1) – siehe [Wo bekomme ich Hilfe?](#wo-bekomme-ich-hilfe)
+> 💬 **Fragen oder Probleme?** Die Entwickler erreichst du über die [Issues auf GitHub](https://github.com/BenefitsForThePeople/SolarChronicle/issues/new/choose) oder ohne GitHub-Konto [per E-Mail](mailto:SolarChronicle@habmalnefrage.de?subject=SolarChronicle%200.2.0%3A%20&body=Bitte%20keine%20Passw%C3%B6rter%20oder%20andere%20privaten%20Daten%20hineinschreiben.%0A%0AWo%20ist%20der%20Fehler%20aufgetreten%3F%20%28z.%20B.%20Installation%2C%20Dashboard%2C%20Historie%2C%20Einstellungen%29%0A%0A%0AWas%20ist%20passiert%3F%20%28Fehlermeldung%20bitte%20w%C3%B6rtlich%2C%20gern%20mit%20Bildschirmfoto%20im%20Anhang%29%0A%0A%0AWie%20l%C3%A4sst%20sich%20der%20Fehler%20nachstellen%3F%20%28was%20hast%20du%20nacheinander%20gemacht%3F%29%0A1.%0A2.%0A3.%0A%0AWas%20h%C3%A4ttest%20du%20erwartet%3F%0A%0A%0AWie%20oft%20passiert%20das%3F%20%28jedes%20Mal%20%2F%20manchmal%20%2F%20einmal%29%0A%0AWie%20l%C3%A4uft%20SolarChronicle%20bei%20dir%3F%20%28Windows%20%2F%20Docker%20%2F%20Synology%29%0A%0AVersion%3A%200.2.0) – siehe [Wo bekomme ich Hilfe?](#wo-bekomme-ich-hilfe)
 
 **Inhalt**
 
@@ -10,10 +10,11 @@ SolarChronicle zeigt dir, was deine Solaranlage gerade tut und was sie geleistet
 2. [Das Dashboard](#2-das-dashboard)
 3. [Die Historie](#3-die-historie)
 4. [Gespeicherte Daten und Export](#4-gespeicherte-daten-und-export)
-5. [Einstellungen](#5-einstellungen)
-6. [Die Begriffe erklärt](#6-die-begriffe-erklärt)
-7. [Deine Daten und deine Anlage](#7-deine-daten-und-deine-anlage)
-8. [Häufige Fragen](#8-häufige-fragen)
+5. [Anlagenzustand](#5-anlagenzustand)
+6. [Einstellungen](#6-einstellungen)
+7. [Die Begriffe erklärt](#7-die-begriffe-erklärt)
+8. [Deine Daten und deine Anlage](#8-deine-daten-und-deine-anlage)
+9. [Häufige Fragen](#9-häufige-fragen)
 
 ---
 
@@ -69,7 +70,9 @@ Die Regel lässt sich jederzeit wieder entfernen: `Remove-NetFirewallRule -Displ
 
 **Richte im Router keine Portfreigabe für SolarChronicle ein.** SolarChronicle hat (noch) keine Anmeldung – mit einer Portfreigabe könnte jeder im Internet deine Werte sehen und die Einstellungen ändern.
 
-Wer unterwegs nachsehen möchte, nutzt stattdessen das **VPN seines Routers**. Damit ist das Handy unterwegs so, als wäre es zu Hause im WLAN, und die Verbindung ist verschlüsselt. Bei der FRITZ!Box heißt das *Internet → Freigaben → VPN (WireGuard)*; AVM beschreibt die Einrichtung Schritt für Schritt. Danach öffnest du SolarChronicle unterwegs mit derselben Adresse wie zu Hause.
+Wer unterwegs nachsehen möchte, nutzt stattdessen das **VPN seines Routers**. **Schritt für Schritt erklärt in der Anleitung [Von unterwegs nachsehen](von-unterwegs.md)** – mit FRITZ!Box oder ohne. Damit ist das Handy unterwegs so, als wäre es zu Hause im WLAN, und die Verbindung ist verschlüsselt. Bei der FRITZ!Box heißt das *Internet → Freigaben → VPN (WireGuard)*; AVM beschreibt die Einrichtung Schritt für Schritt. Danach öffnest du SolarChronicle unterwegs mit derselben Adresse wie zu Hause. Ein HTTPS-Zertifikat brauchst du dafür nicht – das VPN verschlüsselt die Verbindung bereits (siehe [Häufige Fragen](#9-häufige-fragen)).
+
+**Ohne FRITZ!Box:** Viele andere Router haben ebenfalls ein VPN eingebaut (oft *WireGuard* oder *OpenVPN*) – im Handbuch des Routers nach „VPN“ suchen. Läuft SolarChronicle auf einer Synology, geht es auch mit dem kostenlosen Paket **VPN Server** aus dem Paket-Zentrum; dafür braucht es allerdings eine Portfreigabe für das VPN (nicht für SolarChronicle). Bequemer, aber über einen fremden Dienst vermittelt, sind Lösungen wie *Tailscale*: keine Portfreigabe, die Verbindung bleibt verschlüsselt, für Privatleute kostenlos – der Anbieter vermittelt aber, welche Geräte sich verbinden dürfen.
 
 ### Die Adresse des Wechselrichters
 
@@ -79,7 +82,7 @@ SolarChronicle muss wissen, unter welcher IP-Adresse dein Wechselrichter im Heim
 - **Feste Adresse:** Stelle im Router ein, dass der Wechselrichter immer dieselbe Adresse bekommt (FRITZ!Box: beim Gerät *„Diesem Netzwerkgerät immer die gleiche IPv4-Adresse zuweisen“*). Sonst kann sie sich nach einem Neustart ändern.
 - **RCT Power App:** in den Geräte- bzw. Netzwerkinformationen.
 
-Eingetragen wird die Adresse unter [Einstellungen](#5-einstellungen).
+Eingetragen wird die Adresse unter [Einstellungen](#6-einstellungen).
 
 ### Der Hinweis beim ersten Öffnen
 
@@ -139,7 +142,7 @@ Unter dem Energiefluss stehen deine **Strings** – die Gruppen von Solarmodulen
 | **Autarkie** | Welcher Anteil deines Verbrauchs aus der eigenen Anlage kam |
 | **Eigenverbrauch** | Welcher Anteil deines Solarstroms im eigenen Haus geblieben ist |
 
-Genaue Erklärungen unter [Die Begriffe erklärt](#6-die-begriffe-erklärt).
+Genaue Erklärungen unter [Die Begriffe erklärt](#7-die-begriffe-erklärt).
 
 ### Heute
 
@@ -194,7 +197,29 @@ Die Seite **Gespeicherte Daten** listet alle Datenreihen, die SolarChronicle aus
 
 ---
 
-## 5. Einstellungen
+## 5. Anlagenzustand
+
+Die Seite **Anlagenzustand** (auf dem Handy **Zustand**) zeigt, ob dein Wechselrichter gerade Fehler meldet und wie es dem Akku geht. SolarChronicle liest dafür den Fehlerspeicher, den Akku-Status und die Zellwerte – **nur lesend und nur, wenn du auf „Jetzt aus der Anlage lesen“ drückst**. Die Abfrage dauert meist unter einer Minute.
+
+**Was du siehst**
+
+- **Oben:** „Keine Fehler gemeldet“ (grün) oder die Zahl der gemeldeten Fehler (rot), dazu der Betriebszustand, z. B. *Einspeisen*.
+- **Gemeldete Fehler:** jeder aktive Eintrag aus dem Fehlerspeicher mit deutschem Text. Fehler, die den Akku betreffen, sind mit **Akku** markiert.
+- **Akku:** Ladestand, Gesundheit (SOH), Ladezyklen sowie die niedrigste und höchste Zellspannung und -temperatur im Moment.
+- **Akkumodule:** je Modul die Seriennummer, die Zyklen und der niedrigste und höchste Wert, den eine Zelle bisher gemeldet hat – mit Zellnummer und Zeitpunkt. Spannungen außerhalb von 2,50 bis 3,65 V (dem üblichen Bereich von LFP-Zellen) sind mit ⚠ markiert. Das ist ein Hinweis, kein Urteil.
+- **Technische Angaben und Rohwerte:** Seriennummern, Softwarestände und die Rohwerte, so wie die Anlage sie liefert.
+
+Jede Abfrage wird gespeichert. Über **Abfrage** wählst du eine frühere aus – so siehst du, seit wann ein Fehler anliegt. **Bericht speichern** lädt alle Werte als Textdatei herunter, zum Beispiel für deinen Installateur.
+
+> Die Bedeutungen der Fehler stammen aus der freien Dokumentation des RCT-Protokolls und sind nicht vom Hersteller bestätigt. Darum stehen die Rohwerte immer mit im Bericht.
+
+**Akkufehler wie „Error Class 3“**
+
+Meldet die RCT-App „BAT_INTERN – Error Class 3“, hat meist eine Zelle eine unplausible Spannung gemeldet, und die Akku-Steuerung sperrt den Akku. Diese Sperre schützt dich: Eine Zelle mit falscher Spannung kann ein echter Defekt sein. SolarChronicle bietet deshalb bewusst **keine** Funktion zum Zurücksetzen an. Mach eine Abfrage, speichere den Bericht und ein Bildschirmfoto der Meldung in der RCT-App und wende dich damit an deinen Installateur.
+
+---
+
+## 6. Einstellungen
 
 ### Darstellung
 
@@ -272,7 +297,7 @@ Diese Einstellung wirkt sofort, ohne Speichern.
 
 ---
 
-## 6. Die Begriffe erklärt
+## 7. Die Begriffe erklärt
 
 **Leistung (W, kW)** – wie viel Strom *in diesem Moment* fließt. Wie die Geschwindigkeit beim Auto.
 
@@ -306,7 +331,7 @@ Das ist der Strom, den du *nicht* kaufen musstest. Multipliziert mit deinem Stro
 
 ---
 
-## 7. Deine Daten und deine Anlage
+## 8. Deine Daten und deine Anlage
 
 **SolarChronicle liest nur.** Es ändert keine Einstellungen am Wechselrichter und löscht dort nichts. Das ist im Programm fest gesperrt: Jede Anfrage, die keine reine Leseabfrage ist, wird verweigert, bevor sie die Anlage erreicht.
 
@@ -341,7 +366,7 @@ Lass SolarChronicle danach am alten Ort aus (bzw. deinstalliere es dort), damit 
 
 ---
 
-## 8. Häufige Fragen
+## 9. Häufige Fragen
 
 **Die Live-Werte erscheinen nicht – „Wechselrichter nicht erreichbar“.**
 Adresse unter Einstellungen mit „Verbindung prüfen“ testen. Ist die RCT Power App gerade auf einem Handy geöffnet, kann der Wechselrichter vorübergehend keine weitere Verbindung annehmen – App schließen und kurz warten. Einzelne Aussetzer sind normal; SolarChronicle versucht es selbstständig weiter.
@@ -361,10 +386,13 @@ Ganz einfach, die Werte kommen mit – siehe [Auf ein anderes Gerät umziehen](#
 **Ist die Datei sicher? Windows warnt vor einem unbekannten Herausgeber.**
 Die Dateien sind nicht digital signiert, weil sich ein Zertifikat für ein privates Projekt nicht lohnt. Prüfe die Prüfsumme und den VirusTotal-Bericht, wie in der [Übersicht](../README.md#ist-die-datei-sicher) beschrieben.
 
+**Der Browser zeigt „Nicht sicher“ – warum kein HTTPS?**
+SolarChronicle läuft nur in deinem Heimnetz und ist bewusst nicht aus dem Internet erreichbar. Dort ist eine unverschlüsselte Verbindung (http) üblich und unbedenklich – Router, Drucker oder NAS werden im Heimnetz genauso aufgerufen. Ein Zertifikat für eine Adresse im Heimnetz würde jeder Browser ohnehin als „nicht vertrauenswürdig“ melden. SolarChronicle fragt auch keine Passwörter ab, die jemand mitlesen könnte. **Unterwegs per VPN** gilt dasselbe: Das VPN verschlüsselt die ganze Strecke vom Handy bis nach Hause, ein zusätzliches HTTPS braucht es nicht. Tipp: Gäste ins Gäste-WLAN des Routers lassen, dann sehen sie dein Heimnetz gar nicht erst.
+
 **Kostet SolarChronicle etwas?**
 Nein. Eine erweiterte Version mit zusätzlichen Funktionen ist geplant; die hier beschriebene Version bleibt kostenlos.
 
 
 ### Wo bekomme ich Hilfe?
 
-Über die **[Issues auf GitHub](https://github.com/BenefitsForThePeople/SolarChronicle/issues/new/choose)**. Jede Meldung kommt direkt bei den Entwicklern an, die Antwort erscheint dort und auf Wunsch auch per E-Mail. Du brauchst dafür ein kostenloses GitHub-Konto. **Ohne Konto** schreibst du an **SolarChronicle@habmalnefrage.de** – über [diesen Link](mailto:SolarChronicle@habmalnefrage.de?subject=SolarChronicle%200.1.1%3A%20&body=Bitte%20keine%20Passw%C3%B6rter%20oder%20andere%20privaten%20Daten%20hineinschreiben.%0A%0AWo%20ist%20der%20Fehler%20aufgetreten%3F%20%28z.%20B.%20Installation%2C%20Dashboard%2C%20Historie%2C%20Einstellungen%29%0A%0A%0AWas%20ist%20passiert%3F%20%28Fehlermeldung%20bitte%20w%C3%B6rtlich%2C%20gern%20mit%20Bildschirmfoto%20im%20Anhang%29%0A%0A%0AWie%20l%C3%A4sst%20sich%20der%20Fehler%20nachstellen%3F%20%28was%20hast%20du%20nacheinander%20gemacht%3F%29%0A1.%0A2.%0A3.%0A%0AWas%20h%C3%A4ttest%20du%20erwartet%3F%0A%0A%0AWie%20oft%20passiert%20das%3F%20%28jedes%20Mal%20%2F%20manchmal%20%2F%20einmal%29%0A%0AWie%20l%C3%A4uft%20SolarChronicle%20bei%20dir%3F%20%28Windows%20%2F%20Docker%20%2F%20Synology%29%0A%0AVersion%3A%200.1.1) ist die Vorlage mit allen nötigen Angaben schon ausgefüllt. Bitte keine privaten Daten wie Name, Adresse oder Passwörter hineinschreiben – Meldungen sind öffentlich. Wie es Schritt für Schritt geht, steht in der [Übersicht](../README.md#fragen-und-hilfe).
+Über die **[Issues auf GitHub](https://github.com/BenefitsForThePeople/SolarChronicle/issues/new/choose)**. Jede Meldung kommt direkt bei den Entwicklern an, die Antwort erscheint dort und auf Wunsch auch per E-Mail. Du brauchst dafür ein kostenloses GitHub-Konto. **Ohne Konto** schreibst du an **SolarChronicle@habmalnefrage.de** – über [diesen Link](mailto:SolarChronicle@habmalnefrage.de?subject=SolarChronicle%200.2.0%3A%20&body=Bitte%20keine%20Passw%C3%B6rter%20oder%20andere%20privaten%20Daten%20hineinschreiben.%0A%0AWo%20ist%20der%20Fehler%20aufgetreten%3F%20%28z.%20B.%20Installation%2C%20Dashboard%2C%20Historie%2C%20Einstellungen%29%0A%0A%0AWas%20ist%20passiert%3F%20%28Fehlermeldung%20bitte%20w%C3%B6rtlich%2C%20gern%20mit%20Bildschirmfoto%20im%20Anhang%29%0A%0A%0AWie%20l%C3%A4sst%20sich%20der%20Fehler%20nachstellen%3F%20%28was%20hast%20du%20nacheinander%20gemacht%3F%29%0A1.%0A2.%0A3.%0A%0AWas%20h%C3%A4ttest%20du%20erwartet%3F%0A%0A%0AWie%20oft%20passiert%20das%3F%20%28jedes%20Mal%20%2F%20manchmal%20%2F%20einmal%29%0A%0AWie%20l%C3%A4uft%20SolarChronicle%20bei%20dir%3F%20%28Windows%20%2F%20Docker%20%2F%20Synology%29%0A%0AVersion%3A%200.2.0) ist die Vorlage mit allen nötigen Angaben schon ausgefüllt. Bitte keine privaten Daten wie Name, Adresse oder Passwörter hineinschreiben – Meldungen sind öffentlich. Wie es Schritt für Schritt geht, steht in der [Übersicht](../README.md#fragen-und-hilfe).
