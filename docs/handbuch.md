@@ -389,6 +389,9 @@ Die Dateien sind nicht digital signiert, weil sich ein Zertifikat für ein priva
 **Der Browser zeigt „Nicht sicher“ – warum kein HTTPS?**
 SolarChronicle läuft nur in deinem Heimnetz und ist bewusst nicht aus dem Internet erreichbar. Dort ist eine unverschlüsselte Verbindung (http) üblich und unbedenklich – Router, Drucker oder NAS werden im Heimnetz genauso aufgerufen. Ein Zertifikat für eine Adresse im Heimnetz würde jeder Browser ohnehin als „nicht vertrauenswürdig“ melden. SolarChronicle fragt auch keine Passwörter ab, die jemand mitlesen könnte. **Unterwegs per VPN** gilt dasselbe: Das VPN verschlüsselt die ganze Strecke vom Handy bis nach Hause, ein zusätzliches HTTPS braucht es nicht. Tipp: Gäste ins Gäste-WLAN des Routers lassen, dann sehen sie dein Heimnetz gar nicht erst.
 
+**Brauche ich eine FRITZ!Box?**
+Nein. SolarChronicle läuft mit jedem Router, zu Hause im WLAN oder per Netzwerkkabel. Die FRITZ!Box wird in den Anleitungen nur als Beispiel genannt (etwa, wo man die Adresse des Wechselrichters findet). Eine Rolle spielt sie nur, wenn du **von unterwegs** nachsehen möchtest: Dann ist das VPN der FRITZ!Box ein bequemer Weg. Ohne FRITZ!Box geht es genauso, z. B. mit dem kostenlosen Tailscale. Siehe [Von unterwegs nachsehen](von-unterwegs.md).
+
 **Kostet SolarChronicle etwas?**
 Nein. Eine erweiterte Version mit zusätzlichen Funktionen ist geplant; die hier beschriebene Version bleibt kostenlos.
 

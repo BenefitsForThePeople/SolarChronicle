@@ -4,6 +4,8 @@ Mit dieser Anleitung siehst du SolarChronicle auch von der Arbeit oder aus dem U
 
 > 💬 **Fragen oder Probleme?** Siehe [Wo bekomme ich Hilfe?](handbuch.md#wo-bekomme-ich-hilfe)
 
+> Diese Anleitung brauchst du **nur für den Zugriff von unterwegs**. Zu Hause im WLAN funktioniert SolarChronicle mit jedem Router – auch ohne FRITZ!Box.
+
 ## Wie das funktioniert – und warum keine Portfreigabe
 
 SolarChronicle ist absichtlich nur in deinem Heimnetz erreichbar. **Richte im Router keine Portfreigabe dafür ein** – sonst könnte jeder im Internet deine Werte sehen und die Einstellungen ändern.

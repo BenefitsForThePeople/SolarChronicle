@@ -46,6 +46,8 @@ SolarChronicle läuft auf einem Gerät bei dir zu Hause – einem Windows-PC, ei
 
 SolarChronicle fragt die Werte direkt beim Wechselrichter ab und speichert sie in einer Datenbank-Datei auf diesem Gerät. Die Daten gehören dir: Du kannst sie jederzeit sichern, als CSV exportieren oder mit auf ein anderes Gerät umziehen.
 
+**Eine FRITZ!Box brauchst du nicht.** SolarChronicle funktioniert mit jedem Router – es braucht nur ein Heimnetz, in dem Wechselrichter und SolarChronicle-Gerät erreichbar sind. Die FRITZ!Box kommt in den Anleitungen nur als Beispiel vor und als eine von zwei Möglichkeiten, **von unterwegs** nachzusehen; ohne FRITZ!Box geht das genauso, siehe [Von unterwegs nachsehen](docs/von-unterwegs.md).
+
 ## Was SolarChronicle kann
 
 - **Dashboard** mit Energiefluss (PV, Akku, Netz, Haus), Kennzahlen des Tages und Tageskurven – auch auf Handy und Tablet
