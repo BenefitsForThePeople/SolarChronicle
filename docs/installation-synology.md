@@ -2,7 +2,7 @@
 
 Diese Anleitung zeigt Schritt für Schritt, wie SolarChronicle auf einer Synology-NAS im **Container Manager** (Docker) läuft. Du brauchst kein Terminal und keine Befehle – alles geht über die Oberfläche der NAS. Rechne mit etwa 15 Minuten.
 
-> 💬 **Fragen oder Probleme?** Die Entwickler erreichst du über die [Issues auf GitHub](https://github.com/BenefitsForThePeople/SolarChronicle/issues/new/choose) oder ohne GitHub-Konto per E-Mail an **SolarChronicle@habmalnefrage.de** ([vorausgefüllte Vorlage](mailto:SolarChronicle@habmalnefrage.de?subject=SolarChronicle%200.2.0%3A%20&body=Bitte%20keine%20Passw%C3%B6rter%20oder%20andere%20privaten%20Daten%20hineinschreiben.%0A%0AWo%20ist%20der%20Fehler%20aufgetreten%3F%20%28z.%20B.%20Installation%2C%20Dashboard%2C%20Historie%2C%20Einstellungen%29%0A%0A%0AWas%20ist%20passiert%3F%20%28Fehlermeldung%20bitte%20w%C3%B6rtlich%2C%20gern%20mit%20Bildschirmfoto%20im%20Anhang%29%0A%0A%0AWie%20l%C3%A4sst%20sich%20der%20Fehler%20nachstellen%3F%20%28was%20hast%20du%20nacheinander%20gemacht%3F%29%0A1.%0A2.%0A3.%0A%0AWas%20h%C3%A4ttest%20du%20erwartet%3F%0A%0A%0AWie%20oft%20passiert%20das%3F%20%28jedes%20Mal%20%2F%20manchmal%20%2F%20einmal%29%0A%0AWie%20l%C3%A4uft%20SolarChronicle%20bei%20dir%3F%20%28Windows%20%2F%20Docker%20%2F%20Synology%29%0A%0AVersion%3A%200.2.0)) – siehe [Wo bekomme ich Hilfe?](handbuch.md#wo-bekomme-ich-hilfe)
+> 💬 **Fragen oder Probleme?** Die Entwickler erreichst du über die [Issues auf GitHub](https://github.com/BenefitsForThePeople/SolarChronicle/issues/new/choose) oder ohne GitHub-Konto per E-Mail an **SolarChronicle@habmalnefrage.de** ([vorausgefüllte Vorlage](mailto:SolarChronicle@habmalnefrage.de?subject=SolarChronicle%200.3.0%3A%20&body=Bitte%20keine%20Passw%C3%B6rter%20oder%20andere%20privaten%20Daten%20hineinschreiben.%0A%0AWo%20ist%20der%20Fehler%20aufgetreten%3F%20%28z.%20B.%20Installation%2C%20Dashboard%2C%20Historie%2C%20Einstellungen%29%0A%0A%0AWas%20ist%20passiert%3F%20%28Fehlermeldung%20bitte%20w%C3%B6rtlich%2C%20gern%20mit%20Bildschirmfoto%20im%20Anhang%29%0A%0A%0AWie%20l%C3%A4sst%20sich%20der%20Fehler%20nachstellen%3F%20%28was%20hast%20du%20nacheinander%20gemacht%3F%29%0A1.%0A2.%0A3.%0A%0AWas%20h%C3%A4ttest%20du%20erwartet%3F%0A%0A%0AWie%20oft%20passiert%20das%3F%20%28jedes%20Mal%20%2F%20manchmal%20%2F%20einmal%29%0A%0AWie%20l%C3%A4uft%20SolarChronicle%20bei%20dir%3F%20%28Windows%20%2F%20Docker%20%2F%20Synology%29%0A%0AVersion%3A%200.3.0)) – siehe [Wo bekomme ich Hilfe?](handbuch.md#wo-bekomme-ich-hilfe)
 
 Die Bezeichnungen beziehen sich auf **DSM 7.2**. In anderen Versionen können Menüpunkte leicht anders heißen.
 
@@ -185,8 +185,10 @@ Deine Daten im Ordner `data` bleiben dabei erhalten.
 
 Alles Wichtige liegt in **`docker/solarchronicle/data`**.
 
-- Mit **Hyper Backup** den gemeinsamen Ordner `docker` (oder nur `docker/solarchronicle`) in die Sicherung aufnehmen.
+- Mit **Hyper Backup** den gemeinsamen Ordner `docker` (oder nur `docker/solarchronicle`) in die Sicherung aufnehmen. Für eine zuverlässige Sicherung das Projekt vorher stoppen und danach wieder starten.
 - Oder von Hand: Projekt stoppen, den Ordner `data` per File Station kopieren, Projekt wieder starten.
+
+Warum stoppen? Solange SolarChronicle läuft, liegen die neuesten Werte teilweise noch in Nebendateien (`solarchronicle.db-wal`, `-shm`). Eine Kopie im laufenden Betrieb kann deshalb unvollständig oder unbrauchbar sein. Durch die kurze Pause geht normalerweise nichts verloren: Der Wechselrichter behält die 5-Minuten-Werte rund 90 Tage, SolarChronicle holt sie beim nächsten Abruf nach.
 
 ## Meldungen ansehen
 
