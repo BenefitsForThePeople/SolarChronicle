@@ -2,7 +2,7 @@
 
 Diese Anleitung führt dich Schritt für Schritt durch die Installation auf einem Windows-PC. Du brauchst etwa 10 Minuten.
 
-> 💬 **Fragen oder Probleme?** Die Entwickler erreichst du über die [Issues auf GitHub](https://github.com/BenefitsForThePeople/SolarChronicle/issues/new/choose) oder ohne GitHub-Konto per E-Mail an **SolarChronicle@habmalnefrage.de** ([vorausgefüllte Vorlage](mailto:SolarChronicle@habmalnefrage.de?subject=SolarChronicle%200.3.0%3A%20&body=Bitte%20keine%20Passw%C3%B6rter%20oder%20andere%20privaten%20Daten%20hineinschreiben.%0A%0AWo%20ist%20der%20Fehler%20aufgetreten%3F%20%28z.%20B.%20Installation%2C%20Dashboard%2C%20Historie%2C%20Einstellungen%29%0A%0A%0AWas%20ist%20passiert%3F%20%28Fehlermeldung%20bitte%20w%C3%B6rtlich%2C%20gern%20mit%20Bildschirmfoto%20im%20Anhang%29%0A%0A%0AWie%20l%C3%A4sst%20sich%20der%20Fehler%20nachstellen%3F%20%28was%20hast%20du%20nacheinander%20gemacht%3F%29%0A1.%0A2.%0A3.%0A%0AWas%20h%C3%A4ttest%20du%20erwartet%3F%0A%0A%0AWie%20oft%20passiert%20das%3F%20%28jedes%20Mal%20%2F%20manchmal%20%2F%20einmal%29%0A%0AWie%20l%C3%A4uft%20SolarChronicle%20bei%20dir%3F%20%28Windows%20%2F%20Docker%20%2F%20Synology%29%0A%0AVersion%3A%200.3.0)) – siehe [Wo bekomme ich Hilfe?](handbuch.md#wo-bekomme-ich-hilfe)
+> 💬 **Fragen oder Probleme?** Die Entwickler erreichst du über die [Issues auf GitHub](https://github.com/BenefitsForThePeople/SolarChronicle/issues/new/choose) oder ohne GitHub-Konto per E-Mail an **SolarChronicle@habmalnefrage.de** ([vorausgefüllte Vorlage](mailto:SolarChronicle@habmalnefrage.de?subject=SolarChronicle%200.4.0%3A%20&body=Bitte%20keine%20Passw%C3%B6rter%20oder%20andere%20privaten%20Daten%20hineinschreiben.%0A%0AWo%20ist%20der%20Fehler%20aufgetreten%3F%20%28z.%20B.%20Installation%2C%20Dashboard%2C%20Historie%2C%20Einstellungen%29%0A%0A%0AWas%20ist%20passiert%3F%20%28Fehlermeldung%20bitte%20w%C3%B6rtlich%2C%20gern%20mit%20Bildschirmfoto%20im%20Anhang%29%0A%0A%0AWie%20l%C3%A4sst%20sich%20der%20Fehler%20nachstellen%3F%20%28was%20hast%20du%20nacheinander%20gemacht%3F%29%0A1.%0A2.%0A3.%0A%0AWas%20h%C3%A4ttest%20du%20erwartet%3F%0A%0A%0AWie%20oft%20passiert%20das%3F%20%28jedes%20Mal%20%2F%20manchmal%20%2F%20einmal%29%0A%0AWie%20l%C3%A4uft%20SolarChronicle%20bei%20dir%3F%20%28Windows%20%2F%20Docker%20%2F%20Synology%29%0A%0AVersion%3A%200.4.0)) – siehe [Wo bekomme ich Hilfe?](handbuch.md#wo-bekomme-ich-hilfe)
 
 > SolarChronicle läuft komplett auf deinem PC. Es schickt nichts ins Internet und braucht kein Konto – nur eine Verbindung zu deinem Wechselrichter im Heimnetz. (Auf Wunsch fragt es einmal am Tag nach der neuesten Versionsnummer, siehe [Handbuch](handbuch.md#version-und-updates).)
 
@@ -67,7 +67,7 @@ Am Ende startet SolarChronicle und dein Browser öffnet sich mit `http://localho
 2. Trage die IP-Adresse ein, z. B. `192.168.178.20`.
 3. Klicke auf **Verbindung prüfen**. Erscheint „Verbunden: PV … W, Akku … %“, stimmt alles.
 4. Wähle, wann die **Verläufe abgerufen** werden sollen – Vorgabe ist „Beim Öffnen fragen“.
-5. Optional: Namen der Strings eintragen, z. B. „Südseite“ und „Westseite“.
+5. Optional: Namen der Eingänge eintragen, z. B. „Südseite“ und „Westseite“.
 6. **Speichern**.
 
 Nach kurzer Zeit erscheinen die Live-Werte im Dashboard. Beim ersten Abruf der Verläufe holt SolarChronicle bis zu 90 Tage aus dem Wechselrichter – das kann eine Weile dauern. Du kannst die App währenddessen normal benutzen.
@@ -88,7 +88,7 @@ Klappt es nicht? Meist fehlt die Freigabe in der Windows-Firewall. Wie du sie si
 
 Alle Daten – Datenbank und Einstellungen – liegen in **`C:\ProgramData\SolarChronicle`**. Im Startmenü gibt es dafür den Eintrag **SolarChronicle → Datenordner**.
 
-- **Sichern:** SolarChronicle beenden (bzw. Dienst anhalten) und den Ordner kopieren.
+- **Sichern:** In SolarChronicle unter *Einstellungen → Backup* auf **Jetzt sichern** klicken und die neue `.bak`-Datei aus dem Datenordner auf ein anderes Gerät kopieren ([mehr im Handbuch](handbuch.md#backup)). Für eine Kopie des ganzen Ordners samt Einstellungen SolarChronicle vorher beenden (bzw. den Dienst anhalten).
 - **Umziehen** auf einen neuen PC oder eine Synology: siehe [Auf ein anderes Gerät umziehen](handbuch.md#auf-ein-anderes-gerät-umziehen).
 - **Deinstallieren** lässt den Datenordner absichtlich stehen. Wer ihn nicht mehr braucht, löscht ihn von Hand.
 

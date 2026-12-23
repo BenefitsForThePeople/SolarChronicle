@@ -2,7 +2,7 @@
 
 SolarChronicle zeigt dir, was deine Solaranlage gerade tut und was sie geleistet hat – heute, im Monat, im Jahr und seit Beginn. Es liest die Werte direkt aus deinem RCT-Power-Wechselrichter im Heimnetz und speichert sie bei dir. Es braucht kein Internet und keine Cloud.
 
-> 💬 **Fragen oder Probleme?** Die Entwickler erreichst du über die [Issues auf GitHub](https://github.com/BenefitsForThePeople/SolarChronicle/issues/new/choose) oder ohne GitHub-Konto [per E-Mail](mailto:SolarChronicle@habmalnefrage.de?subject=SolarChronicle%200.3.0%3A%20&body=Bitte%20keine%20Passw%C3%B6rter%20oder%20andere%20privaten%20Daten%20hineinschreiben.%0A%0AWo%20ist%20der%20Fehler%20aufgetreten%3F%20%28z.%20B.%20Installation%2C%20Dashboard%2C%20Historie%2C%20Einstellungen%29%0A%0A%0AWas%20ist%20passiert%3F%20%28Fehlermeldung%20bitte%20w%C3%B6rtlich%2C%20gern%20mit%20Bildschirmfoto%20im%20Anhang%29%0A%0A%0AWie%20l%C3%A4sst%20sich%20der%20Fehler%20nachstellen%3F%20%28was%20hast%20du%20nacheinander%20gemacht%3F%29%0A1.%0A2.%0A3.%0A%0AWas%20h%C3%A4ttest%20du%20erwartet%3F%0A%0A%0AWie%20oft%20passiert%20das%3F%20%28jedes%20Mal%20%2F%20manchmal%20%2F%20einmal%29%0A%0AWie%20l%C3%A4uft%20SolarChronicle%20bei%20dir%3F%20%28Windows%20%2F%20Docker%20%2F%20Synology%29%0A%0AVersion%3A%200.3.0) – siehe [Wo bekomme ich Hilfe?](#wo-bekomme-ich-hilfe)
+> 💬 **Fragen oder Probleme?** Die Entwickler erreichst du über die [Issues auf GitHub](https://github.com/BenefitsForThePeople/SolarChronicle/issues/new/choose) oder ohne GitHub-Konto [per E-Mail](mailto:SolarChronicle@habmalnefrage.de?subject=SolarChronicle%200.4.0%3A%20&body=Bitte%20keine%20Passw%C3%B6rter%20oder%20andere%20privaten%20Daten%20hineinschreiben.%0A%0AWo%20ist%20der%20Fehler%20aufgetreten%3F%20%28z.%20B.%20Installation%2C%20Dashboard%2C%20Historie%2C%20Einstellungen%29%0A%0A%0AWas%20ist%20passiert%3F%20%28Fehlermeldung%20bitte%20w%C3%B6rtlich%2C%20gern%20mit%20Bildschirmfoto%20im%20Anhang%29%0A%0A%0AWie%20l%C3%A4sst%20sich%20der%20Fehler%20nachstellen%3F%20%28was%20hast%20du%20nacheinander%20gemacht%3F%29%0A1.%0A2.%0A3.%0A%0AWas%20h%C3%A4ttest%20du%20erwartet%3F%0A%0A%0AWie%20oft%20passiert%20das%3F%20%28jedes%20Mal%20%2F%20manchmal%20%2F%20einmal%29%0A%0AWie%20l%C3%A4uft%20SolarChronicle%20bei%20dir%3F%20%28Windows%20%2F%20Docker%20%2F%20Synology%29%0A%0AVersion%3A%200.4.0) – siehe [Wo bekomme ich Hilfe?](#wo-bekomme-ich-hilfe)
 
 **Inhalt**
 
@@ -110,7 +110,7 @@ Das Dashboard zeigt den **aktuellen Zustand** deiner Anlage und den **heutigen T
 
 ### Bereiche ein- und ausblenden
 
-Die runden Schaltflächen unter der Überschrift (**Energiefluss, Strings, Kennzahlen, Heute, Akku, Netz**) blenden die Bereiche ein und aus. So hältst du das Dashboard übersichtlich – etwa auf dem Handy.
+Die runden Schaltflächen unter der Überschrift (**Energiefluss, Eingänge, Kennzahlen, Heute, Akku, Netz**) blenden die Bereiche ein und aus. So hältst du das Dashboard übersichtlich – etwa auf dem Handy.
 
 ### Energiefluss
 
@@ -128,9 +128,11 @@ Die wandernden Punkte zeigen die Richtung: Je mehr Leistung, desto schneller. Li
 
 **Warum steht beim Wechselrichter manchmal weniger, als die PV erzeugt – oder sogar 0 W?** Bei RCT-Power-Geräten mit Akku (Hybrid-Wechselrichter) sind PV und Akku im Gerät direkt verbunden, beide mit Gleichstrom. Solarstrom kann deshalb in den Akku fließen, ohne in Wechselstrom umgewandelt zu werden – er taucht dann beim Wechselrichter nicht auf. Beispiel an einem trüben Morgen: PV 61 W, Akku „lädt 46 W · direkt aus PV“, Wechselrichter 0 W, Netz Bezug 414 W, Haus 438 W. Die PV lädt also den Akku, das Haus bezieht seinen Strom aus dem Netz. Der Akku wird **nicht** aus dem Netz geladen. Die kleinen Differenzen sind Umwandlungsverluste, der Eigenverbrauch des Geräts und leicht zeitversetzte Messungen.
 
-### Strings
+### Eingänge
 
-Unter dem Energiefluss stehen deine **Strings** – die Gruppen von Solarmodulen, die getrennt am Wechselrichter hängen (meist je Dachseite). Für jeden String: aktuelle Leistung, Spannung und Ertrag heute. In den [Einstellungen](#namen-der-strings) kannst du ihnen Namen geben, z. B. „Südseite“ und „Westseite“.
+Unter dem Energiefluss stehen die **Eingänge** deines Wechselrichters, so wie in der RCT Power App: **Eingang A** und **Eingang B**. An jedem hängt eine Gruppe von Solarmodulen (ein String), meist je Dachseite. Für jeden Eingang siehst du die aktuelle Leistung, die Spannung und den Ertrag heute. In den [Einstellungen](#namen-der-eingänge) kannst du ihnen Namen geben, z. B. „Südseite“ und „Westseite“.
+
+Bis Version 0.3.0 hießen sie „String A“ und „String B“. Gemeint ist dasselbe.
 
 ### Kennzahlen heute
 
@@ -162,6 +164,17 @@ Ein Balken je Stunde: **nach oben** die Einspeisung (blau), **nach unten** der N
 
 > Die Diagramme des heutigen Tages beruhen auf den Verläufen aus dem Wechselrichter. Hast du dem Abruf nicht zugestimmt, bleiben sie leer – die Live-Werte und Tageszähler oben stimmen trotzdem.
 
+### Mehrere Wechselrichter im Dashboard
+
+Hast du [weitere Wechselrichter eingetragen](#mehrere-wechselrichter), sieht das Dashboard etwas anders aus:
+
+- Der **Energiefluss** zeigt jeden Wechselrichter mit seiner PV und seinem Akku, dazu Haus und Netz nur einmal.
+- Darunter steht statt der Eingänge **je Wechselrichter ein Kasten**: seine Eingänge, die Leistung hinein und heraus, Verlust und Eigenverbrauch, der Akku und der Ertrag von heute.
+- **Erzeugung** in den Kennzahlen und in der Tageskurve ist die **Summe aller Wechselrichter**. Das **Netz** misst der erste Wechselrichter, denn an ihm hängt der Stromsensor. Der **Verbrauch** ist der Strom aller Wechselrichter plus Netzbezug, minus Einspeisung.
+- Hat ein weiterer Wechselrichter einen eigenen Akku, bekommt dieser ein eigenes Diagramm.
+
+Antwortet ein Gerät gerade nicht, steht oben, von welchem die Werte fehlen.
+
 ---
 
 ## 3. Die Historie
@@ -172,6 +185,7 @@ Unter **Historie** blickst du zurück.
 
 - Oben die **Ansicht**: **Tag**, **Monat**, **Jahr** oder **Gesamt**.
 - Mit **‹** und **›** blätterst du einen Zeitraum zurück oder vor.
+- Bei mehreren Wechselrichtern wählst du darunter **Alle zusammen** oder einen einzelnen.
 - Über das Datumsfeld springst du direkt zu einem Zeitraum.
 - Ein Klick auf einen Balken oder eine Zeile der Tabelle öffnet den Zeitraum darunter – vom Jahr in den Monat, vom Monat in den Tag.
 
@@ -185,6 +199,12 @@ Unter **Historie** blickst du zurück.
 
 Ein Zeitraum, der noch läuft (z. B. der aktuelle Monat), ist als **„laufend“** gekennzeichnet – seine Werte wachsen noch.
 
+### Hinweis auf unsinnige Werte
+
+Manche Wechselrichter haben in ihrem Speicher einzelne unsinnige Werte, zum Beispiel viele Billionen kWh für ein Jahr. SolarChronicle lässt sie in der Historie weg und zählt sie nicht mit. Über der Grafik steht dann ein Hinweis, und in der Tabelle steht an der Stelle ein Strich. Weggelassen wird alles über 2.000 kWh am Tag, für Monat und Jahr entsprechend mehr.
+
+**Gelöscht oder geändert wird dabei nichts:** Auf der Seite **Gespeicherte Daten** stehen die Werte weiter so, wie der Wechselrichter sie geliefert hat.
+
 ### Export für Excel
 
 Mit **CSV für Excel** lädst du die Tabelle des gewählten Zeitraums herunter. Die Datei öffnet sich in Excel und LibreOffice direkt richtig (Semikolon, deutsches Komma, Umlaute).
@@ -193,7 +213,7 @@ Mit **CSV für Excel** lädst du die Tabelle des gewählten Zeitraums herunter. 
 
 ## 4. Gespeicherte Daten und Export
 
-Die Seite **Gespeicherte Daten** listet alle Datenreihen, die SolarChronicle aus dem Wechselrichter gesichert hat – etwa die 5-Minuten-Werte jedes Strings, den Ladestand des Akkus oder die Tages- und Monatssummen. Zu jeder Reihe siehst du, ab wann und bis wann Werte vorliegen und wie viele es sind.
+Die Seite **Gespeicherte Daten** listet alle Datenreihen, die SolarChronicle aus dem Wechselrichter gesichert hat – etwa die 5-Minuten-Werte jedes Eingangs, den Ladestand des Akkus oder die Tages- und Monatssummen. Zu jeder Reihe siehst du, ab wann und bis wann Werte vorliegen und wie viele es sind. Bei mehreren Wechselrichtern wählst du oben, wessen Werte du sehen möchtest.
 
 **Zeitraum:** Optional oben **von** und **bis** wählen – der Zeitraum gilt sofort für jeden Export. Ohne Zeitraum wird alles exportiert; **Zeitraum zurücksetzen** leert die beiden Felder.
 
@@ -201,11 +221,15 @@ Die Seite **Gespeicherte Daten** listet alle Datenreihen, die SolarChronicle aus
 
 **Mehrere Reihen in einer Datei:** Die gewünschten Reihen anhaken (das Kästchen bei *Jahreswerte*, *Monatswerte* usw. hakt die ganze Rubrik an) und auf **Angehakte als eine CSV herunterladen** klicken. Die Werte stehen dann nebeneinander, eine Spalte je Reihe, eine Zeile je Datum. Sind Reihen aus mehreren Rubriken angehakt (z. B. Tages- und 5-Minuten-Werte), kommt eine ZIP-Datei mit einer CSV je Rubrik – Tages- und 5-Minuten-Werte passen nicht in dieselbe Zeile.
 
+> **Neu ab Version 0.4.0:** In den CSV-Dateien heißen die Spalten „Eingang A“ und „Eingang B“ statt „String A“ und „String B“. Wertest du die Dateien mit eigenen Formeln oder Programmen aus, passe die Namen dort an.
+
 ---
 
 ## 5. Anlagenzustand
 
 Die Seite **Anlagenzustand** (auf dem Handy **Zustand**) zeigt, ob dein Wechselrichter gerade Fehler meldet und wie es dem Akku geht. SolarChronicle liest dafür den Fehlerspeicher, den Akku-Status und die Zellwerte – **nur lesend und nur, wenn du auf „Jetzt aus der Anlage lesen“ drückst**. Die Abfrage dauert meist unter einer Minute.
+
+**Mehrere Wechselrichter:** Jeder hat oben eine eigene Karte mit dem Knopf **Jetzt aus … auslesen**. Mit **Anzeigen** wechselst du zwischen ihnen, ohne neu zu lesen. Hat ein Gerät keinen Akku, steht das dort.
 
 **Was du siehst**
 
@@ -242,24 +266,54 @@ Meldet die RCT-App „BAT_INTERN – Error Class 3“, hat meist eine Zelle eine
 
 ## 6. Einstellungen
 
-### Darstellung
+Es gibt vier Bereiche: **Wechselrichter**, **Darstellung**, **Backup** und **Updates**. Am PC stehen sie links im Menü eingerückt unter *Einstellungen*, sobald du die Seite öffnest. Auf dem Handy und auf schmalen Tablets wählst du sie oben auf der Seite. Beim Wechseln geht keine Eingabe verloren.
 
-Gilt nur für das Gerät und den Browser, mit dem du gerade arbeitest – Handy und PC können also verschieden eingestellt sein. Die Änderung wirkt sofort.
-
-- **Farben:** **Wie das Gerät** (folgt der Hell/Dunkel-Einstellung von Handy oder PC), **Hell** oder **Dunkel**. Schneller geht es mit dem Knopf ☀/☾ oben in der Kopfzeile bzw. links in der Seitenleiste.
-- **Schriftgröße:** **Klein**, **Mittel** oder **Groß**. Wirkt auf Texte, Tabellen und die Beschriftung der Diagramme.
-
-> **Samsung Internet und andere Browser mit eigenem Dunkelmodus:** Manche Browser färben Webseiten selbst dunkel um – dann sehen z. B. der Wechselrichter blau statt orange und die Kreise im Energiefluss hellgrau aus. SolarChronicle teilt dem Browser mit, dass es seine Farben selbst wählt. Färbt ein Browser trotzdem um, schalte dort den Dunkelmodus für Webseiten aus (Samsung Internet: *Menü → Einstellungen → Layout und Menüs* bzw. *Dunkelmodus*) und wähle die Farben stattdessen hier.
+**Speichern:** Was du im Bereich *Wechselrichter* und beim Port änderst, gilt erst nach **Speichern**. Die Leiste dafür bleibt am unteren Rand sichtbar und zeigt an, ob noch etwas ungespeichert ist. Geht das Speichern nicht, steht dort auch der Grund.
 
 ### Wechselrichter
 
 - **IP-Adresse im Heimnetz** eintragen, z. B. `192.168.178.20` – ohne `http://`.
-- **Verbindung prüfen** fragt den Wechselrichter testweise ab. Bei Erfolg erscheint z. B. „Verbunden: PV 1.250 W, Akku 64 %“.
+- **Verbindung prüfen** fragt den Wechselrichter testweise ab. Bei Erfolg erscheint z. B. „Verbunden: PV 1.250 W, Akku 64 %, 2 Eingänge“.
 - Leer lassen, wenn SolarChronicle nur die bereits gespeicherten Daten zeigen soll.
 
 Eine geänderte Adresse gilt sofort nach dem Speichern – ein Neustart ist nicht nötig.
 
-**Andere Adresse bei vorhandenen Werten:** Sind schon Werte gespeichert, fragt SolarChronicle vor dem Speichern nach, ob es derselbe Wechselrichter ist. Hat er nur eine neue Adresse vom Router bekommen, kannst du sie übernehmen. Trag hier **keinen anderen Wechselrichter** ein: Die Werte beider Geräte würden sich vermischen und lassen sich nicht wieder trennen. Mit **Verbindung prüfen** kannst du eine Adresse ausprobieren, ohne dass etwas gespeichert wird.
+**Andere Adresse bei vorhandenen Werten:** Sind schon Werte gespeichert, fragt SolarChronicle vor dem Speichern nach, ob es derselbe Wechselrichter ist. Hat er nur eine neue Adresse vom Router bekommen, kannst du sie übernehmen. Ein weiteres Gerät gehört **nicht** in dieses Feld, sondern in einen eigenen Kasten, siehe [Mehrere Wechselrichter](#mehrere-wechselrichter).
+
+**Schutz vor vermischten Werten:** SolarChronicle merkt sich die Seriennummer jedes Wechselrichters. Antwortet unter der Adresse ein anderes Gerät, speichert es nichts und meldet das hier. Hast du das Gerät wirklich austauschen lassen, bestätigst du das mit **Das Gerät wurde ausgetauscht …**. Vorher wird die Datenbank gesichert.
+
+### Namen der Eingänge
+
+Gib jedem Eingang einen Namen, z. B. nach der Dachseite. Ein leeres Feld bedeutet „Eingang A“, „Eingang B“ usw. Wie viele Eingänge angeschlossen sind, meldet der Wechselrichter bei **Verbindung prüfen**; danach werden nur diese angezeigt.
+
+### Mehrere Wechselrichter
+
+SolarChronicle liest und speichert **bis zu drei** RCT-Wechselrichter getrennt.
+
+> ⚠️ **Noch nicht an einer echten Anlage geprüft.** Wir haben nur eine Anlage mit einem Wechselrichter. Alles hier ist gründlich mit nachgebildeten Geräten getestet, aber nicht mit echten. Bitte vergleiche die Werte am Anfang mit der RCT Power App. Über eine Rückmeldung freuen wir uns, siehe [Wo bekomme ich Hilfe?](#wo-bekomme-ich-hilfe)
+
+**So trägst du einen weiteren ein:**
+
+1. Als **ersten** Wechselrichter das Gerät eintragen, an dem der **Stromsensor zum Netz** hängt. Nur er kennt Netzbezug und Einspeisung.
+2. Auf **Weiteren Wechselrichter hinzufügen** klicken. Es erscheint ein **eigener Kasten**.
+3. Dort die Adresse des weiteren Geräts eintragen und **Verbindung prüfen**. Auf Wunsch einen Namen vergeben.
+4. **Speichern.** Die Werte des weiteren Geräts kommen mit dem nächsten Abruf. Der erste Abruf dauert auch bei ihm 1 bis 2 Stunden.
+
+> **Wichtig:** Die Adresse des weiteren Wechselrichters gehört in seinen **eigenen Kasten**, nicht in das Feld des ersten.
+
+**Was zusammengezählt wird:** Erzeugung und Akku sind die Summe aller Geräte. Das Netz kommt nur vom ersten. In der Historie kannst du jedes Gerät einzeln ansehen.
+
+**Hausverbrauch:** Der erste Wechselrichter lässt dabei den Strom der anderen weg. SolarChronicle zählt ihn deshalb dazu, im Dashboard, in der Historie und in der CSV-Datei. Fehlt von einem Gerät ein Wert, springt die Summe „Fremderzeuger“ ein, die der erste selbst aufzeichnet. Wählst du in der Historie ein einzelnes Gerät oder öffnest *Gespeicherte Daten*, siehst du die Werte so, wie das Gerät sie geliefert hat.
+
+**Nachts keine Werte?** Ein Wechselrichter ohne Akku kann sich im Dunkeln abschalten und ist dann nicht erreichbar. Das ist normal, morgens meldet er sich wieder.
+
+**Dieselbe Adresse zweimal:** Es erscheint ein Hinweis, speichern geht trotzdem. Das ist nur zum Ausprobieren gedacht, denn Erzeugung und Akku zählen dann doppelt, und der Hausverbrauch ist zu hoch.
+
+**Entfernen:** **Entfernen …** nimmt den Wechselrichter mit allen seinen Werten aus SolarChronicle. Vorher wird die Datenbank gesichert, und die anderen Geräte bleiben unverändert. Im Wechselrichter selbst wird nichts gelöscht. Willst du nur die Abfrage beenden und die Werte behalten, leere stattdessen das Adressfeld und speichere.
+
+**Bisher zwei getrennte Installationen?** Trag das zweite Gerät jetzt in der ersten Installation ein. SolarChronicle holt von ihm, was der Wechselrichter noch gespeichert hat; bei den 5-Minuten-Werten sind das rund 90 Tage. Ältere 5-Minuten-Werte der zweiten Installation lassen sich nicht übernehmen, heb ihren Datenordner deshalb auf. Schalte die zweite Installation danach aus, damit nicht beide dasselbe Gerät abfragen.
+
+**Nur der erste ist eingetragen?** Meldet er weitere Geräte (in der RCT Power App steht dann „+EXT“), erscheint deren gemeinsame Leistung als **Zweiter Wechselrichter (Beta)** im Dashboard. Im Energiefluss ist sie beim Haus mitgerechnet, in Kennzahlen und Historie nicht. Dort ist der Verbrauch deshalb zu niedrig. Trägst du die Geräte einzeln ein, entfällt sie.
 
 ### Neue Werte aus der Anlage abrufen
 
@@ -288,40 +342,38 @@ Bricht ein Abruf ab oder antwortet die Anlage an einer Stelle falsch, merkt sich
 
 Eine Prüfung dauert meist 5 bis 15 Minuten. Hat die Anlage für eine Lücke auch nach **5 Versuchen** keine Werte (zum Beispiel, weil sie in der Zeit aus war), lässt SolarChronicle diese Stelle danach in Ruhe. Sie bleibt leer: SolarChronicle erfindet keine Werte und rechnet auch keine Mittelwerte hinein. In den Diagrammen erscheint sie als Lücke. Die Tages- und Monatssummen kommen ohnehin direkt aus dem Wechselrichter und sind davon nicht betroffen.
 
-### Namen der Strings
+### Darstellung
 
-Gib jedem String einen Namen, z. B. nach der Dachseite. Ein leeres Feld bedeutet „String A“, „String B“ usw.
+Gilt nur für das Gerät und den Browser, mit dem du gerade arbeitest – Handy und PC können also verschieden eingestellt sein. Die Änderung wirkt sofort.
 
-### Erreichbarkeit (Port)
+- **Farben:** **Wie das Gerät** (folgt der Hell/Dunkel-Einstellung von Handy oder PC), **Hell** oder **Dunkel**. Schneller geht es mit dem Knopf ☀/☾ oben in der Kopfzeile bzw. links in der Seitenleiste.
+- **Schriftgröße:** **Klein**, **Mittel** oder **Groß**. Wirkt auf Texte, Tabellen und die Beschriftung der Diagramme.
 
-SolarChronicle ist standardmäßig unter Port **5007** erreichbar (`http://<Adresse>:5007`). Ist dieser Port auf deinem Rechner schon belegt oder möchtest du einen anderen, trage ihn hier ein (1024–65535).
+> **Samsung Internet und andere Browser mit eigenem Dunkelmodus:** Manche Browser färben Webseiten selbst dunkel um – dann sehen z. B. der Wechselrichter blau statt orange und die Kreise im Energiefluss hellgrau aus. SolarChronicle teilt dem Browser mit, dass es seine Farben selbst wählt. Färbt ein Browser trotzdem um, schalte dort den Dunkelmodus für Webseiten aus (Samsung Internet: *Menü → Einstellungen → Layout und Menüs* bzw. *Dunkelmodus*) und wähle die Farben stattdessen hier.
 
-- Der neue Port gilt **nach einem Neustart** von SolarChronicle. Unter Windows bietet die Seite dafür den Knopf **Jetzt neu starten** und zeigt die neue Adresse an.
-- Die Firewall-Freigabe des Windows-Installers gilt nur für Port 5007. Bei einem anderen Port musst du die Freigabe in der Windows-Firewall selbst anpassen, sonst erreichen Handy und Tablet SolarChronicle nicht.
-- **Docker und Synology:** Dort wird der Port in der `compose.yaml` festgelegt – die **linke** Zahl bei `ports`, z. B. `"5080:5007"`. Das Feld wird dann nicht angezeigt.
+### Backup
 
-Vergiss nicht, unten auf **Speichern** zu klicken.
+Eine **Sicherung** ist eine vollständige Kopie deiner gespeicherten Werte. SolarChronicle muss dafür nicht angehalten werden.
 
-### Zweiter Wechselrichter (Beta)
+- **Jetzt sichern** legt eine Sicherung an und prüft sie. Der Name enthält Datum und Uhrzeit, z. B. `solarchronicle-2026-12-23-181500.bak`.
+- **Von selbst** sichert SolarChronicle nur vor heiklen Schritten: vor einem Update der Datenbank, vor dem Zurückholen, vor dem Entfernen und vor dem Austausch eines Wechselrichters.
+- SolarChronicle löscht oder überschreibt **keine** Sicherung. Brauchst du alte nicht mehr, lösche sie selbst im Datenordner. Jede ist etwa so groß wie die Datenbank.
 
-Für Anlagen mit **zwei RCT-Wechselrichtern** (in der RCT Power App steht dann „+EXT“). Einen Schalter dafür gibt es nicht: Trag die Adresse des **ersten** Wechselrichters ein (das Gerät, an dem der Stromsensor zum Netz hängt). Meldet er einen zweiten, erscheint dieser von selbst im Dashboard.
+> ⚠️ **Die Sicherung liegt im selben Ordner wie die Datenbank.** Gegen einen Defekt der Festplatte hilft nur eine Kopie auf einem anderen Gerät. Kopiere die `.bak`-Datei also ab und zu, z. B. auf einen USB-Stick. Das geht im laufenden Betrieb.
 
-- Im **Energiefluss** stehen dann **PV** und **WR 2** links und rechts schräg über dem Kasten in der Mitte. Dieser heißt dann **Gesamt** und zeigt die Leistung aller Wechselrichter zusammen; darunter steht, wie sie sich zusammensetzt.
-- Meldet der eingetragene Wechselrichter **mehrere weitere**, steht dort zum Beispiel **WR 2+3** und „2 weitere Wechselrichter“. Ihre Werte kommen nur als gemeinsame Summe, einzeln lassen sie sich so nicht anzeigen.
-- Unter den Strings zeigt die Karte **Zweiter Wechselrichter (Beta)** die Leistung und den Ertrag von heute. Es ist nur die Summe, keine einzelnen Strings. Meldet die Anlage einen Erzeuger, aber keinen Wechselrichter, heißt die Karte **Weiterer Erzeuger**.
-- Die **Kennzahlen** und die Historie bleiben unverändert: Der zweite Wechselrichter ist dort noch nicht enthalten. Gespeichert werden die Beta-Werte nicht.
-- SolarChronicle sieht einmal in der Stunde nach, ob ein zweiter gemeldet wird, und liest dann alle 15 Sekunden. **Nur lesend**, an der Anlage wird nichts verändert. Bei nur einem Wechselrichter sieht das Dashboard aus wie gewohnt.
-- Unter **Stimmen die Werte?** bekommst du mit **Werte kopieren** oder **Als Textdatei herunterladen** die letzten Abfragen als Text, z. B. um ihn uns per E-Mail zu schicken. Er enthält nur Messwerte, keine Seriennummern und keine Adressen. Ruft man SolarChronicle über eine Adresse im Heimnetz auf (z. B. auf einer NAS), lässt der Browser das Kopieren per Knopf oft nicht zu; dann die Textdatei nehmen.
+**Eine Sicherung zurückholen**
 
-> ⚠️ **Nicht zwischen den Adressen wechseln.** Trag nicht einfach die Adresse des zweiten Wechselrichters ein, wenn schon Werte gespeichert sind. SolarChronicle würde dessen Werte zu den vorhandenen hinzufügen. Beide Geräte wären vermischt, die Zahlen unplausibel, und das lässt sich nicht wieder trennen. Auch ein kurzes Umstellen kann dafür schon reichen.
+1. Bei der gewünschten Sicherung auf **Zurückholen …** klicken. SolarChronicle prüft sie und zeigt, welche Werte dadurch verloren gingen.
+2. Mit **Ja, diesen Stand zurückholen** bestätigen. Der jetzige Stand wird vorher gesichert, du kannst also wieder zurück.
+3. Auf Wunsch **Fehlende Werte aus der Anlage nachholen**. Das geht nur, soweit der Wechselrichter sie noch hat, bei 5-Minuten-Werten rund 90 Tage.
 
-Das ist ein **erster Stand**: Er soll zeigen, ob die gemeldeten Werte plausibel sind. An einer echten Anlage mit mehreren Wechselrichtern ist er noch **nicht geprüft**. Bitte vergleiche die Werte mit der RCT Power App; über eine Rückmeldung freuen wir uns.
+Liegt die Sicherung auf einem anderen Gerät, kopiere die `.bak`-Datei zuerst in den [Datenordner](#8-deine-daten-und-deine-anlage). Dann erscheint sie in der Liste.
 
-Geplant ist, dass sich weitere Wechselrichter in einer späteren Version einzeln in den Einstellungen eintragen lassen. SolarChronicle würde sie dann getrennt auslesen und im Energiefluss einzeln anzeigen. Einen Termin dafür gibt es noch nicht.
-
-Unabhängig davon: Auf der Seite **Daten** gibt es die Messreihen **Fremderzeuger**. Kennt der erste Wechselrichter den zweiten, stehen dort meist schon dessen Erträge.
+Die **Einstellungen** (Adressen, Namen) stehen in einer eigenen Datei und sind in der Sicherung nicht enthalten.
 
 ### Version und Updates
+
+Du findest das im Bereich **Updates**.
 
 Hier steht, welche Version installiert ist.
 
@@ -338,6 +390,16 @@ Gibt es eine neue Version, erscheint oben ein Hinweis mit Link zur Download-Seit
 Deine Daten bleiben bei jedem Update erhalten. Mit **Ausblenden** verschwindet der Hinweis; erst eine noch neuere Version wird wieder angezeigt.
 
 Diese Einstellung wirkt sofort, ohne Speichern.
+
+### Erreichbarkeit (Port)
+
+SolarChronicle ist standardmäßig unter Port **5007** erreichbar (`http://<Adresse>:5007`). Ist dieser Port auf deinem Rechner schon belegt oder möchtest du einen anderen, trage ihn unter *Updates → Erreichbarkeit* ein (1024–65535).
+
+- Der neue Port gilt **nach einem Neustart** von SolarChronicle. Unter Windows bietet die Seite dafür den Knopf **Jetzt neu starten** und zeigt die neue Adresse an.
+- Die Firewall-Freigabe des Windows-Installers gilt nur für Port 5007. Bei einem anderen Port musst du die Freigabe in der Windows-Firewall selbst anpassen, sonst erreichen Handy und Tablet SolarChronicle nicht.
+- **Docker und Synology:** Dort wird der Port in der `compose.yaml` festgelegt – die **linke** Zahl bei `ports`, z. B. `"5080:5007"`. Das Feld wird dann nicht angezeigt.
+
+Danach auf **Speichern** klicken.
 
 ---
 
@@ -369,6 +431,8 @@ Das ist der Strom, den du *nicht* kaufen musstest. Multipliziert mit deinem Stro
 
 100 % heißt: nichts eingespeist, alles selbst verbraucht oder im Akku gespeichert.
 
+**Eingang** – der Anschluss am Wechselrichter, an dem eine Gruppe von Solarmodulen hängt.
+
 **String** – eine Reihe zusammengeschalteter Solarmodule, die gemeinsam an einem Eingang des Wechselrichters hängen.
 
 **Ladestand (SoC)** – wie voll der Akku ist, in Prozent.
@@ -389,7 +453,7 @@ Das ist der Strom, den du *nicht* kaufen musstest. Multipliziert mit deinem Stro
 | Docker | Ordner `data` neben der `compose.yaml` |
 | Synology | `docker/solarchronicle/data` |
 
-Darin liegen die Datenbank `solarchronicle.db` und die Einstellungen `solarchronicle.settings.json`. **Diesen Ordner solltest du regelmäßig sichern.**
+Darin liegen die Datenbank `solarchronicle.db` und die Einstellungen `solarchronicle.settings.json`. **Diesen Ordner solltest du regelmäßig sichern.** Eine geprüfte Kopie der Datenbank legst du unter [Backup](#backup) mit einem Klick an, auch im laufenden Betrieb.
 
 ### Auf ein anderes Gerät umziehen
 
@@ -422,7 +486,10 @@ Diese Zeiten hat SolarChronicle nicht gesichert, z. B. weil der Rechner aus war 
 Kleine Unterschiede durch Rundung und Zeitpunkt der Abfrage sind normal. Maßgeblich für die Abrechnung ist immer der Zähler deines Netzbetreibers.
 
 **Ich habe zwei RCT-Wechselrichter – es fehlt ein Teil der Erzeugung.**
-SolarChronicle liest bisher nur einen Wechselrichter. Meldet er einen zweiten, erscheint dessen Summe im Dashboard, siehe [Zweiter Wechselrichter (Beta)](#zweiter-wechselrichter-beta). **Trag nicht einfach die Adresse des zweiten Wechselrichters ein:** Die Werte beider Geräte würden sich vermischen und lassen sich nicht wieder trennen.
+Trag den zweiten in den Einstellungen über **Weiteren Wechselrichter hinzufügen** ein, siehe [Mehrere Wechselrichter](#mehrere-wechselrichter). Seine Adresse gehört in seinen eigenen Kasten, nicht in das Feld des ersten.
+
+**In der Historie steht ein Hinweis auf unsinnige Werte.**
+Dein Wechselrichter hat solche Werte in seinem Speicher. SolarChronicle lässt sie weg und ändert nichts daran, siehe [Hinweis auf unsinnige Werte](#hinweis-auf-unsinnige-werte). Bis Version 0.3.0 konnte die Ansicht „Jahr“ oder „Gesamt“ deshalb mit einer Fehlermeldung abbrechen.
 
 **Kann ich SolarChronicle auf mehreren Rechnern gleichzeitig laufen lassen?**
 Besser nicht: Der Wechselrichter nimmt nur wenige Verbindungen gleichzeitig an. Lass SolarChronicle an einer Stelle laufen und öffne es von allen anderen Geräten über den Browser.
@@ -445,4 +512,4 @@ Nein. Eine erweiterte Version mit zusätzlichen Funktionen ist geplant; die hier
 
 ### Wo bekomme ich Hilfe?
 
-Über die **[Issues auf GitHub](https://github.com/BenefitsForThePeople/SolarChronicle/issues/new/choose)**. Jede Meldung kommt direkt bei den Entwicklern an, die Antwort erscheint dort und auf Wunsch auch per E-Mail. Du brauchst dafür ein kostenloses GitHub-Konto. **Ohne Konto** schreibst du an **SolarChronicle@habmalnefrage.de** – über [diesen Link](mailto:SolarChronicle@habmalnefrage.de?subject=SolarChronicle%200.3.0%3A%20&body=Bitte%20keine%20Passw%C3%B6rter%20oder%20andere%20privaten%20Daten%20hineinschreiben.%0A%0AWo%20ist%20der%20Fehler%20aufgetreten%3F%20%28z.%20B.%20Installation%2C%20Dashboard%2C%20Historie%2C%20Einstellungen%29%0A%0A%0AWas%20ist%20passiert%3F%20%28Fehlermeldung%20bitte%20w%C3%B6rtlich%2C%20gern%20mit%20Bildschirmfoto%20im%20Anhang%29%0A%0A%0AWie%20l%C3%A4sst%20sich%20der%20Fehler%20nachstellen%3F%20%28was%20hast%20du%20nacheinander%20gemacht%3F%29%0A1.%0A2.%0A3.%0A%0AWas%20h%C3%A4ttest%20du%20erwartet%3F%0A%0A%0AWie%20oft%20passiert%20das%3F%20%28jedes%20Mal%20%2F%20manchmal%20%2F%20einmal%29%0A%0AWie%20l%C3%A4uft%20SolarChronicle%20bei%20dir%3F%20%28Windows%20%2F%20Docker%20%2F%20Synology%29%0A%0AVersion%3A%200.3.0) ist die Vorlage mit allen nötigen Angaben schon ausgefüllt. Bitte keine privaten Daten wie Name, Adresse oder Passwörter hineinschreiben – Meldungen sind öffentlich. Wie es Schritt für Schritt geht, steht in der [Übersicht](../README.md#fragen-und-hilfe).
+Über die **[Issues auf GitHub](https://github.com/BenefitsForThePeople/SolarChronicle/issues/new/choose)**. Jede Meldung kommt direkt bei den Entwicklern an, die Antwort erscheint dort und auf Wunsch auch per E-Mail. Du brauchst dafür ein kostenloses GitHub-Konto. **Ohne Konto** schreibst du an **SolarChronicle@habmalnefrage.de** – über [diesen Link](mailto:SolarChronicle@habmalnefrage.de?subject=SolarChronicle%200.4.0%3A%20&body=Bitte%20keine%20Passw%C3%B6rter%20oder%20andere%20privaten%20Daten%20hineinschreiben.%0A%0AWo%20ist%20der%20Fehler%20aufgetreten%3F%20%28z.%20B.%20Installation%2C%20Dashboard%2C%20Historie%2C%20Einstellungen%29%0A%0A%0AWas%20ist%20passiert%3F%20%28Fehlermeldung%20bitte%20w%C3%B6rtlich%2C%20gern%20mit%20Bildschirmfoto%20im%20Anhang%29%0A%0A%0AWie%20l%C3%A4sst%20sich%20der%20Fehler%20nachstellen%3F%20%28was%20hast%20du%20nacheinander%20gemacht%3F%29%0A1.%0A2.%0A3.%0A%0AWas%20h%C3%A4ttest%20du%20erwartet%3F%0A%0A%0AWie%20oft%20passiert%20das%3F%20%28jedes%20Mal%20%2F%20manchmal%20%2F%20einmal%29%0A%0AWie%20l%C3%A4uft%20SolarChronicle%20bei%20dir%3F%20%28Windows%20%2F%20Docker%20%2F%20Synology%29%0A%0AVersion%3A%200.4.0) ist die Vorlage mit allen nötigen Angaben schon ausgefüllt. Bitte keine privaten Daten wie Name, Adresse oder Passwörter hineinschreiben – Meldungen sind öffentlich. Wie es Schritt für Schritt geht, steht in der [Übersicht](../README.md#fragen-und-hilfe).

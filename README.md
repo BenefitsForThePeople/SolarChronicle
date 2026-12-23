@@ -14,13 +14,17 @@
 
 <sub>Beispielbilder mit erfundenen Werten – auf dem Handy, im Monatsverlauf und in der dunklen Ansicht.</sub>
 
-### Neu in 0.3.0
+### Neu in 0.4.0
 
-- **Akku bis zur einzelnen Zelle:** Spannung, Abweichung, Temperatur und Innenwiderstand jeder Zelle, auffällige Zellen sind markiert.
-- **Nächste Kalibrierung des Akkus:** Der Tag, den die Anlage meldet. Ob er genau stimmt, ist noch nicht geprüft; wir freuen uns über Rückmeldungen, ob das Datum gepasst hat.
-- **Weitere Wechselrichter (Beta):** Meldet dein Wechselrichter weitere Geräte, erscheinen sie mit ihrer gemeinsamen Leistung im Energiefluss. Das ist ein erster Stand, mit dem wir prüfen möchten, ob die Werte plausibel sind.
-- **Weniger Lücken:** Was beim Abruf fehlt, holt SolarChronicle beim nächsten erlaubten Abruf von selbst nach.
-- **Mehrere Messreihen in einer CSV-Datei** für die eigene Auswertung.
+- **Bis zu drei Wechselrichter:** Jeder wird getrennt gelesen und gespeichert, Dashboard und Historie zeigen die Summe und jedes Gerät einzeln. Getestet ist das mit nachgebildeten Geräten, **noch nicht an einer echten Anlage**. Wir freuen uns über Rückmeldungen.
+- **Schutz vor vermischten Werten:** SolarChronicle erkennt jedes Gerät an seiner Seriennummer und speichert nichts, wenn unter der Adresse ein anderes antwortet.
+- **Backup mit einem Klick:** Datenbank im laufenden Betrieb sichern und zurückholen.
+- **Historie:** Unsinnige Werte aus dem Wechselrichter führen nicht mehr zu einer Fehlermeldung und zählen nicht mehr mit.
+- **„Eingang A/B“ statt „String A/B“**, wie in der RCT Power App. Das gilt auch für die Spalten in den CSV-Dateien.
+
+<img src="docs/bilder/zwei-wechselrichter.png" alt="Dashboard mit zwei Wechselrichtern: Energiefluss, ein Kasten je Gerät und die gemeinsamen Kennzahlen" width="70%">
+
+<sub>Beispielbild mit erfundenen Werten – zwei Wechselrichter mit den frei gewählten Namen „Wohnhaus“ und „Garage“.</sub>
 
 ### Anlagenzustand
 
@@ -37,7 +41,7 @@ Gerade jetzt, wo der Hersteller-Service fehlt: SolarChronicle liest auf Knopfdru
 
 > **Von privat für privat.** SolarChronicle ist ein privates Hobbyprojekt, kostenlos und ohne Gewährleistung – für jeden, der seine eigene Anlage im Blick behalten will, auch auf dem Betriebsdach. Nicht erlaubt ist, damit Geld zu verdienen (verkaufen, vermieten, für Kunden einsetzen). Es steht keine Firma dahinter. Die Dateien sind **nicht digital signiert** – Windows warnt deshalb vor einem „unbekannten Herausgeber“. Wie du selbst prüfst, dass eine Datei echt und virenfrei ist, steht unten unter [Ist die Datei sicher?](#ist-die-datei-sicher).
 
-> 💬 **Fragen, Probleme oder Wünsche?** Schreib uns über **[Issues](../../issues/new/choose)** – dort erreichst du die Entwickler direkt, jede Meldung kommt bei uns an. Ohne GitHub-Konto geht es auch **[per E-Mail](mailto:SolarChronicle@habmalnefrage.de?subject=SolarChronicle%200.3.0%3A%20&body=Bitte%20keine%20Passw%C3%B6rter%20oder%20andere%20privaten%20Daten%20hineinschreiben.%0A%0AWo%20ist%20der%20Fehler%20aufgetreten%3F%20%28z.%20B.%20Installation%2C%20Dashboard%2C%20Historie%2C%20Einstellungen%29%0A%0A%0AWas%20ist%20passiert%3F%20%28Fehlermeldung%20bitte%20w%C3%B6rtlich%2C%20gern%20mit%20Bildschirmfoto%20im%20Anhang%29%0A%0A%0AWie%20l%C3%A4sst%20sich%20der%20Fehler%20nachstellen%3F%20%28was%20hast%20du%20nacheinander%20gemacht%3F%29%0A1.%0A2.%0A3.%0A%0AWas%20h%C3%A4ttest%20du%20erwartet%3F%0A%0A%0AWie%20oft%20passiert%20das%3F%20%28jedes%20Mal%20%2F%20manchmal%20%2F%20einmal%29%0A%0AWie%20l%C3%A4uft%20SolarChronicle%20bei%20dir%3F%20%28Windows%20%2F%20Docker%20%2F%20Synology%29%0A%0AVersion%3A%200.3.0)**. Wie das geht, steht unter [Fragen und Hilfe](#fragen-und-hilfe).
+> 💬 **Fragen, Probleme oder Wünsche?** Schreib uns über **[Issues](../../issues/new/choose)** – dort erreichst du die Entwickler direkt, jede Meldung kommt bei uns an. Ohne GitHub-Konto geht es auch **[per E-Mail](mailto:SolarChronicle@habmalnefrage.de?subject=SolarChronicle%200.4.0%3A%20&body=Bitte%20keine%20Passw%C3%B6rter%20oder%20andere%20privaten%20Daten%20hineinschreiben.%0A%0AWo%20ist%20der%20Fehler%20aufgetreten%3F%20%28z.%20B.%20Installation%2C%20Dashboard%2C%20Historie%2C%20Einstellungen%29%0A%0A%0AWas%20ist%20passiert%3F%20%28Fehlermeldung%20bitte%20w%C3%B6rtlich%2C%20gern%20mit%20Bildschirmfoto%20im%20Anhang%29%0A%0A%0AWie%20l%C3%A4sst%20sich%20der%20Fehler%20nachstellen%3F%20%28was%20hast%20du%20nacheinander%20gemacht%3F%29%0A1.%0A2.%0A3.%0A%0AWas%20h%C3%A4ttest%20du%20erwartet%3F%0A%0A%0AWie%20oft%20passiert%20das%3F%20%28jedes%20Mal%20%2F%20manchmal%20%2F%20einmal%29%0A%0AWie%20l%C3%A4uft%20SolarChronicle%20bei%20dir%3F%20%28Windows%20%2F%20Docker%20%2F%20Synology%29%0A%0AVersion%3A%200.4.0)**. Wie das geht, steht unter [Fragen und Hilfe](#fragen-und-hilfe).
 
 ## Zuerst: Was SolarChronicle **nicht** macht
 
@@ -63,6 +67,8 @@ SolarChronicle fragt die Werte direkt beim Wechselrichter ab und speichert sie i
 - **Historie** nach Tag, Monat, Jahr und gesamt, mit Autarkie und Eigenverbrauch
 - **Sichert die Verläufe** aus dem Wechselrichter, bevor er sie nach rund 90 Tagen überschreibt
 - **Export als CSV** für Excel
+- **Backup** der Datenbank mit einem Klick, auch im laufenden Betrieb
+- **Bis zu drei Wechselrichter**, getrennt gespeichert (noch nicht an einer echten Anlage geprüft)
 - **Anlagenzustand:** Fehlerspeicher, Akku-Gesundheit (SOH), Ladezyklen, Zellspannungen und -temperaturen je Akkumodul – mit Bericht zum Speichern, z. B. für den Installateur. Nur gelesen, ohne Zurücksetzen
 - **Von unterwegs nachsehen** per VPN, ohne Portfreigabe: [Anleitung](docs/von-unterwegs.md)
 - **Nur lesend:** SolarChronicle ändert und löscht nichts in deiner Anlage
@@ -103,7 +109,7 @@ Die angezeigte Zahlen-Buchstaben-Folge muss mit der Zeile in `SHA256SUMS.txt` ü
 
 ## Unterstützte Geräte
 
-Getestet mit einem **RCT-Power-Wechselrichter mit Akku** (zwei PV-Strings). Andere RCT-Power-Geräte mit demselben Netzwerk-Protokoll (Port 8899) sollten ebenfalls funktionieren.
+Getestet mit einem **RCT-Power-Wechselrichter mit Akku** (zwei PV-Eingänge). Andere RCT-Power-Geräte mit demselben Netzwerk-Protokoll (Port 8899) sollten ebenfalls funktionieren. Mehrere Wechselrichter konnten wir bisher nur mit nachgebildeten Geräten testen.
 
 SolarChronicle steht in keiner Verbindung zur RCT Power GmbH. „RCT Power“ wird nur zur Beschreibung der unterstützten Geräte genannt.
 
@@ -124,7 +130,7 @@ Alle Fragen, Probleme und Wünsche laufen über die **[Issues](../../issues)** d
 - **Wie** lässt er sich nachstellen? (was du nacheinander gemacht hast)
 - **Was** hättest du erwartet?
 
-Dazu die Version (Einstellungen → Version und Updates) und wie SolarChronicle bei dir läuft (Windows, Docker, Synology). „Da geht was nicht“ hilft leider niemandem weiter.
+Dazu die Version (Einstellungen → Updates) und wie SolarChronicle bei dir läuft (Windows, Docker, Synology). „Da geht was nicht“ hilft leider niemandem weiter.
 
 Vorher lohnt ein Blick in die [vorhandenen Meldungen](../../issues?q=is%3Aissue) und die [häufigen Fragen im Handbuch](docs/handbuch.md#9-häufige-fragen) – vielleicht ist deine Frage schon beantwortet.
 
@@ -132,7 +138,7 @@ Vorher lohnt ein Blick in die [vorhandenen Meldungen](../../issues?q=is%3Aissue)
 
 ### Ohne GitHub-Konto: per E-Mail
 
-Du möchtest dir kein GitHub-Konto anlegen? Dann schreib an **SolarChronicle@habmalnefrage.de** – am einfachsten über **[diesen Link](mailto:SolarChronicle@habmalnefrage.de?subject=SolarChronicle%200.3.0%3A%20&body=Bitte%20keine%20Passw%C3%B6rter%20oder%20andere%20privaten%20Daten%20hineinschreiben.%0A%0AWo%20ist%20der%20Fehler%20aufgetreten%3F%20%28z.%20B.%20Installation%2C%20Dashboard%2C%20Historie%2C%20Einstellungen%29%0A%0A%0AWas%20ist%20passiert%3F%20%28Fehlermeldung%20bitte%20w%C3%B6rtlich%2C%20gern%20mit%20Bildschirmfoto%20im%20Anhang%29%0A%0A%0AWie%20l%C3%A4sst%20sich%20der%20Fehler%20nachstellen%3F%20%28was%20hast%20du%20nacheinander%20gemacht%3F%29%0A1.%0A2.%0A3.%0A%0AWas%20h%C3%A4ttest%20du%20erwartet%3F%0A%0A%0AWie%20oft%20passiert%20das%3F%20%28jedes%20Mal%20%2F%20manchmal%20%2F%20einmal%29%0A%0AWie%20l%C3%A4uft%20SolarChronicle%20bei%20dir%3F%20%28Windows%20%2F%20Docker%20%2F%20Synology%29%0A%0AVersion%3A%200.3.0)**, dann ist die Vorlage mit den Fragen oben schon in der E-Mail ausgefüllt. In SolarChronicle findest du denselben Link unter *Einstellungen → Version und Updates*.
+Du möchtest dir kein GitHub-Konto anlegen? Dann schreib an **SolarChronicle@habmalnefrage.de** – am einfachsten über **[diesen Link](mailto:SolarChronicle@habmalnefrage.de?subject=SolarChronicle%200.4.0%3A%20&body=Bitte%20keine%20Passw%C3%B6rter%20oder%20andere%20privaten%20Daten%20hineinschreiben.%0A%0AWo%20ist%20der%20Fehler%20aufgetreten%3F%20%28z.%20B.%20Installation%2C%20Dashboard%2C%20Historie%2C%20Einstellungen%29%0A%0A%0AWas%20ist%20passiert%3F%20%28Fehlermeldung%20bitte%20w%C3%B6rtlich%2C%20gern%20mit%20Bildschirmfoto%20im%20Anhang%29%0A%0A%0AWie%20l%C3%A4sst%20sich%20der%20Fehler%20nachstellen%3F%20%28was%20hast%20du%20nacheinander%20gemacht%3F%29%0A1.%0A2.%0A3.%0A%0AWas%20h%C3%A4ttest%20du%20erwartet%3F%0A%0A%0AWie%20oft%20passiert%20das%3F%20%28jedes%20Mal%20%2F%20manchmal%20%2F%20einmal%29%0A%0AWie%20l%C3%A4uft%20SolarChronicle%20bei%20dir%3F%20%28Windows%20%2F%20Docker%20%2F%20Synology%29%0A%0AVersion%3A%200.4.0)**, dann ist die Vorlage mit den Fragen oben schon in der E-Mail ausgefüllt. In SolarChronicle findest du denselben Link unter *Einstellungen → Updates*.
 
 Da es ein Hobbyprojekt ist, kann eine Antwort ein paar Tage dauern – ein Anspruch auf Support besteht nicht.
 

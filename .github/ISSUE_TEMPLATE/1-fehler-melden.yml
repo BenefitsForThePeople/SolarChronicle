@@ -76,7 +76,7 @@ body:
     id: version
     attributes:
       label: Version
-      description: Steht in SolarChronicle unter Einstellungen → Version und Updates.
+      description: Steht in SolarChronicle unter Einstellungen → Updates (bis 0.3.0: Version und Updates).
       placeholder: "z. B. 0.1.1"
     validations:
       required: true
