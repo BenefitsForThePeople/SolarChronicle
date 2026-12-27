@@ -2,7 +2,7 @@
 
 SolarChronicle zeigt dir, was deine Solaranlage gerade tut und was sie geleistet hat – heute, im Monat, im Jahr und seit Beginn. Es liest die Werte direkt aus deinem RCT-Power-Wechselrichter im Heimnetz und speichert sie bei dir. Es braucht kein Internet und keine Cloud.
 
-> 💬 **Fragen oder Probleme?** Die Entwickler erreichst du über die [Issues auf GitHub](https://github.com/BenefitsForThePeople/SolarChronicle/issues/new/choose) oder ohne GitHub-Konto [per E-Mail](mailto:SolarChronicle@habmalnefrage.de?subject=SolarChronicle%200.4.0%3A%20&body=Bitte%20keine%20Passw%C3%B6rter%20oder%20andere%20privaten%20Daten%20hineinschreiben.%0A%0AWo%20ist%20der%20Fehler%20aufgetreten%3F%20%28z.%20B.%20Installation%2C%20Dashboard%2C%20Historie%2C%20Einstellungen%29%0A%0A%0AWas%20ist%20passiert%3F%20%28Fehlermeldung%20bitte%20w%C3%B6rtlich%2C%20gern%20mit%20Bildschirmfoto%20im%20Anhang%29%0A%0A%0AWie%20l%C3%A4sst%20sich%20der%20Fehler%20nachstellen%3F%20%28was%20hast%20du%20nacheinander%20gemacht%3F%29%0A1.%0A2.%0A3.%0A%0AWas%20h%C3%A4ttest%20du%20erwartet%3F%0A%0A%0AWie%20oft%20passiert%20das%3F%20%28jedes%20Mal%20%2F%20manchmal%20%2F%20einmal%29%0A%0AWie%20l%C3%A4uft%20SolarChronicle%20bei%20dir%3F%20%28Windows%20%2F%20Docker%20%2F%20Synology%29%0A%0AVersion%3A%200.4.0) – siehe [Wo bekomme ich Hilfe?](#wo-bekomme-ich-hilfe)
+> 💬 **Fragen oder Probleme?** Die Entwickler erreichst du über die [Issues auf GitHub](https://github.com/BenefitsForThePeople/SolarChronicle/issues/new/choose) oder ohne GitHub-Konto [per E-Mail](mailto:SolarChronicle@habmalnefrage.de?subject=SolarChronicle%200.4.1%3A%20&body=Bitte%20keine%20Passw%C3%B6rter%20oder%20andere%20privaten%20Daten%20hineinschreiben.%0A%0AWo%20ist%20der%20Fehler%20aufgetreten%3F%20%28z.%20B.%20Installation%2C%20Dashboard%2C%20Historie%2C%20Einstellungen%29%0A%0A%0AWas%20ist%20passiert%3F%20%28Fehlermeldung%20bitte%20w%C3%B6rtlich%2C%20gern%20mit%20Bildschirmfoto%20im%20Anhang%29%0A%0A%0AWie%20l%C3%A4sst%20sich%20der%20Fehler%20nachstellen%3F%20%28was%20hast%20du%20nacheinander%20gemacht%3F%29%0A1.%0A2.%0A3.%0A%0AWas%20h%C3%A4ttest%20du%20erwartet%3F%0A%0A%0AWie%20oft%20passiert%20das%3F%20%28jedes%20Mal%20%2F%20manchmal%20%2F%20einmal%29%0A%0AWie%20l%C3%A4uft%20SolarChronicle%20bei%20dir%3F%20%28Windows%20%2F%20Docker%20%2F%20Synology%29%0A%0AVersion%3A%200.4.1) – siehe [Wo bekomme ich Hilfe?](#wo-bekomme-ich-hilfe)
 
 **Inhalt**
 
@@ -199,6 +199,21 @@ Unter **Historie** blickst du zurück.
 
 Ein Zeitraum, der noch läuft (z. B. der aktuelle Monat), ist als **„laufend“** gekennzeichnet – seine Werte wachsen noch.
 
+### So entstehen Monats- und Jahreswerte
+
+SolarChronicle addiert dafür die gespeicherten **Tageswerte** und nimmt für heute die Live-Zähler dazu. So stimmen auch der laufende Monat und das laufende Jahr. Fehlen Tageswerte, zum Beispiel aus der Zeit vor dem ersten Abruf, gilt der Monats- oder Jahreswert aus dem Wechselrichter.
+
+> **Bis Version 0.4.0** blieben der laufende Monat und das laufende Jahr unter „Jahr“ und „Gesamt“ auf dem Stand vom ersten Abruf stehen. Seit 0.4.1 stimmen sie, auch rückwirkend, soweit die Tageswerte vorliegen. Deine gespeicherten Daten werden dafür nicht geändert.
+
+### Zeitumstellung
+
+Der Wechselrichter speichert seine Werte in Ortszeit, ohne Angabe von Sommer- oder Winterzeit. An zwei Tagen im Jahr sieht die Tageskurve deshalb anders aus:
+
+- **Ende März:** Die Stunde von 2 bis 3 Uhr gibt es nicht, in der Kurve ist dort eine Lücke. Es fehlt nichts.
+- **Ende Oktober:** Die Stunde von 2 bis 3 Uhr gibt es zweimal, in den 5-Minuten-Werten steht sie aber nur einmal.
+
+Tages-, Monats- und Jahreswerte sind davon nicht betroffen. Summierst du die 5-Minuten-Werte vom Oktober-Tag selbst, kommt etwas weniger heraus als der Tageswert.
+
 ### Hinweis auf unsinnige Werte
 
 Manche Wechselrichter haben in ihrem Speicher einzelne unsinnige Werte, zum Beispiel viele Billionen kWh für ein Jahr. SolarChronicle lässt sie in der Historie weg und zählt sie nicht mit. Über der Grafik steht dann ein Hinweis, und in der Tabelle steht an der Stelle ein Strich. Weggelassen wird alles über 2.000 kWh am Tag, für Monat und Jahr entsprechend mehr.
@@ -213,7 +228,7 @@ Mit **CSV für Excel** lädst du die Tabelle des gewählten Zeitraums herunter. 
 
 ## 4. Gespeicherte Daten und Export
 
-Die Seite **Gespeicherte Daten** listet alle Datenreihen, die SolarChronicle aus dem Wechselrichter gesichert hat – etwa die 5-Minuten-Werte jedes Eingangs, den Ladestand des Akkus oder die Tages- und Monatssummen. Zu jeder Reihe siehst du, ab wann und bis wann Werte vorliegen und wie viele es sind. Bei mehreren Wechselrichtern wählst du oben, wessen Werte du sehen möchtest.
+Die Seite **Gespeicherte Daten** listet alle Datenreihen, die SolarChronicle aus dem Wechselrichter gesichert hat – etwa die 5-Minuten-Werte jedes Eingangs, den Ladestand des Akkus oder die Tages- und Monatssummen. Zu jeder Reihe siehst du, ab wann und bis wann Werte vorliegen und wie viele es sind. **Monats- und Jahreswerte** stehen hier so, wie der Wechselrichter sie beim ersten Abruf geliefert hat. War der Monat oder das Jahr da noch nicht zu Ende, sind sie zu klein. Die richtigen Summen findest du in der [Historie](#3-die-historie). Bei mehreren Wechselrichtern wählst du oben, wessen Werte du sehen möchtest.
 
 **Zeitraum:** Optional oben **von** und **bis** wählen – der Zeitraum gilt sofort für jeden Export. Ohne Zeitraum wird alles exportiert; **Zeitraum zurücksetzen** leert die beiden Felder.
 
@@ -340,7 +355,7 @@ Bricht ein Abruf ab oder antwortet die Anlage an einer Stelle falsch, merkt sich
 | **Nur auf Knopfdruck** (Vorgabe) | Prüft nur, wenn du auf **Lücken jetzt prüfen** drückst. |
 | **Einmal am Tag automatisch** | Prüft höchstens einmal in 24 Stunden – auch über Neustarts hinweg, also nicht bei jedem Start. |
 
-Eine Prüfung dauert meist 5 bis 15 Minuten. Hat die Anlage für eine Lücke auch nach **5 Versuchen** keine Werte (zum Beispiel, weil sie in der Zeit aus war), lässt SolarChronicle diese Stelle danach in Ruhe. Sie bleibt leer: SolarChronicle erfindet keine Werte und rechnet auch keine Mittelwerte hinein. In den Diagrammen erscheint sie als Lücke. Die Tages- und Monatssummen kommen ohnehin direkt aus dem Wechselrichter und sind davon nicht betroffen.
+Eine Prüfung dauert meist 5 bis 15 Minuten. Hat die Anlage für eine Lücke auch nach **5 Versuchen** keine Werte (zum Beispiel, weil sie in der Zeit aus war), lässt SolarChronicle diese Stelle danach in Ruhe. Sie bleibt leer: SolarChronicle erfindet keine Werte und rechnet auch keine Mittelwerte hinein. In den Diagrammen erscheint sie als Lücke. Die Tageswerte kommen direkt aus dem Wechselrichter und sind davon nicht betroffen, ebenso die Monate und Jahre, die daraus berechnet werden.
 
 ### Darstellung
 
@@ -482,6 +497,15 @@ Adresse unter Einstellungen mit „Verbindung prüfen“ testen. Ist die RCT Pow
 **Im Diagramm fehlen Stunden oder Tage.**
 Diese Zeiten hat SolarChronicle nicht gesichert, z. B. weil der Rechner aus war oder kein Abruf erlaubt war. Liegt der Zeitraum weniger als rund 90 Tage zurück, hat der Wechselrichter die Werte meist noch: Einfach prüfen lassen (Einstellungen → **Lücken jetzt prüfen**), SolarChronicle füllt die Lücken, soweit die Anlage die Werte noch hat.
 
+**„Jahr“ oder „Gesamt“ zeigt alte Werte.**
+Das war ein Fehler bis Version 0.4.0. Mit 0.4.1 ist er behoben, siehe [So entstehen Monats- und Jahreswerte](#so-entstehen-monats--und-jahreswerte).
+
+**Am Tag der Zeitumstellung fehlt eine Stunde.**
+Das ist normal, siehe [Zeitumstellung](#zeitumstellung).
+
+**Nach Mitternacht steht bei den Werten von heute ein Strich.**
+Der Wechselrichter antwortet gerade nicht. Seine Zähler sind noch von gestern, deshalb zeigt SolarChronicle sie nicht als „heute“ an. Sobald er wieder antwortet, erscheinen die Werte.
+
 **Die Werte weichen etwas von der RCT Power App ab.**
 Kleine Unterschiede durch Rundung und Zeitpunkt der Abfrage sind normal. Maßgeblich für die Abrechnung ist immer der Zähler deines Netzbetreibers.
 
@@ -512,4 +536,4 @@ Nein. Eine erweiterte Version mit zusätzlichen Funktionen ist geplant; die hier
 
 ### Wo bekomme ich Hilfe?
 
-Über die **[Issues auf GitHub](https://github.com/BenefitsForThePeople/SolarChronicle/issues/new/choose)**. Jede Meldung kommt direkt bei den Entwicklern an, die Antwort erscheint dort und auf Wunsch auch per E-Mail. Du brauchst dafür ein kostenloses GitHub-Konto. **Ohne Konto** schreibst du an **SolarChronicle@habmalnefrage.de** – über [diesen Link](mailto:SolarChronicle@habmalnefrage.de?subject=SolarChronicle%200.4.0%3A%20&body=Bitte%20keine%20Passw%C3%B6rter%20oder%20andere%20privaten%20Daten%20hineinschreiben.%0A%0AWo%20ist%20der%20Fehler%20aufgetreten%3F%20%28z.%20B.%20Installation%2C%20Dashboard%2C%20Historie%2C%20Einstellungen%29%0A%0A%0AWas%20ist%20passiert%3F%20%28Fehlermeldung%20bitte%20w%C3%B6rtlich%2C%20gern%20mit%20Bildschirmfoto%20im%20Anhang%29%0A%0A%0AWie%20l%C3%A4sst%20sich%20der%20Fehler%20nachstellen%3F%20%28was%20hast%20du%20nacheinander%20gemacht%3F%29%0A1.%0A2.%0A3.%0A%0AWas%20h%C3%A4ttest%20du%20erwartet%3F%0A%0A%0AWie%20oft%20passiert%20das%3F%20%28jedes%20Mal%20%2F%20manchmal%20%2F%20einmal%29%0A%0AWie%20l%C3%A4uft%20SolarChronicle%20bei%20dir%3F%20%28Windows%20%2F%20Docker%20%2F%20Synology%29%0A%0AVersion%3A%200.4.0) ist die Vorlage mit allen nötigen Angaben schon ausgefüllt. Bitte keine privaten Daten wie Name, Adresse oder Passwörter hineinschreiben – Meldungen sind öffentlich. Wie es Schritt für Schritt geht, steht in der [Übersicht](../README.md#fragen-und-hilfe).
+Über die **[Issues auf GitHub](https://github.com/BenefitsForThePeople/SolarChronicle/issues/new/choose)**. Jede Meldung kommt direkt bei den Entwicklern an, die Antwort erscheint dort und auf Wunsch auch per E-Mail. Du brauchst dafür ein kostenloses GitHub-Konto. **Ohne Konto** schreibst du an **SolarChronicle@habmalnefrage.de** – über [diesen Link](mailto:SolarChronicle@habmalnefrage.de?subject=SolarChronicle%200.4.1%3A%20&body=Bitte%20keine%20Passw%C3%B6rter%20oder%20andere%20privaten%20Daten%20hineinschreiben.%0A%0AWo%20ist%20der%20Fehler%20aufgetreten%3F%20%28z.%20B.%20Installation%2C%20Dashboard%2C%20Historie%2C%20Einstellungen%29%0A%0A%0AWas%20ist%20passiert%3F%20%28Fehlermeldung%20bitte%20w%C3%B6rtlich%2C%20gern%20mit%20Bildschirmfoto%20im%20Anhang%29%0A%0A%0AWie%20l%C3%A4sst%20sich%20der%20Fehler%20nachstellen%3F%20%28was%20hast%20du%20nacheinander%20gemacht%3F%29%0A1.%0A2.%0A3.%0A%0AWas%20h%C3%A4ttest%20du%20erwartet%3F%0A%0A%0AWie%20oft%20passiert%20das%3F%20%28jedes%20Mal%20%2F%20manchmal%20%2F%20einmal%29%0A%0AWie%20l%C3%A4uft%20SolarChronicle%20bei%20dir%3F%20%28Windows%20%2F%20Docker%20%2F%20Synology%29%0A%0AVersion%3A%200.4.1) ist die Vorlage mit allen nötigen Angaben schon ausgefüllt. Bitte keine privaten Daten wie Name, Adresse oder Passwörter hineinschreiben – Meldungen sind öffentlich. Wie es Schritt für Schritt geht, steht in der [Übersicht](../README.md#fragen-und-hilfe).
